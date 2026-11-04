@@ -1168,7 +1168,7 @@
                             <span class="aw-section-title block">E. Kebutuhan Penginapan / Hotel</span>
                             <p class="text-xs text-slate-300 mt-1">
                                 Sistem mendeteksi perjalanan multi-hari. Apakah rombongan membutuhkan penginapan?
-                            </p>
+                            </p> 
                         </div>
 
                         <div class="grid grid-cols-2 gap-3 max-w-xs">

@@ -20,20 +20,24 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         // ── Admin Utama ────────────────────────────────────────────────────
-        User::create([
-            'name'     => 'Admin AW Tour',
-            'role'     => 'admin',
-            'email'    => 'admin@awtour.com',
-            'password' => Hash::make('admin123'),   // ⚠️ Ganti password setelah deploy!
-        ]);
+        User::updateOrCreate(
+            ['email' => 'admin@awtour.com'],
+            [
+                'name'     => 'Admin AW Tour',
+                'role'     => 'admin',
+                'password' => Hash::make('AWAdi565280'),
+            ]
+        );
 
         // ── Admin Kedua ────────────────────────────────────────────────────
-        User::create([
-            'name'     => 'Admin Dua',
-            'role'     => 'admin',
-            'email'    => 'admin2@awtour.com',
-            'password' => Hash::make('admin123'),   // ⚠️ Ganti password setelah deploy!
-        ]);
+        User::updateOrCreate(
+            ['email' => 'admin2@awtour.com'],
+            [
+                'name'     => 'Admin Dua',
+                'role'     => 'admin',
+                'password' => Hash::make('AdiOperator90900'),
+            ]
+        );
 
         $this->command->info('✅ UserSeeder: 2 akun admin berhasil dibuat.');
     }
