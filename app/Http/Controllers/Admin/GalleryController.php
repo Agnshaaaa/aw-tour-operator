@@ -68,8 +68,8 @@ class GalleryController extends Controller
             'trip_date'         => 'nullable|date',
             'participant_count' => 'nullable|integer|min:1',
             'badge_text'        => 'nullable|string|max:100',
-            'image'             => 'required|image|mimes:jpeg,png,jpg,webp|max:5120',
-            'photos.*'          => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
+            'image'             => 'required|image|mimes:jpeg,png,jpg,webp|max:10240',
+            'photos.*'          => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
             'video_url'         => 'nullable|string',
             'video_caption'     => 'nullable|string|max:255',
             'is_featured'       => 'nullable|boolean',
@@ -79,9 +79,9 @@ class GalleryController extends Controller
             'title.required'    => 'Judul dokumentasi wajib diisi.',
             'image.required'    => 'Foto sampul (cover) wajib diunggah.',
             'image.image'       => 'File sampul harus berupa gambar valid (JPG, PNG, WEBP).',
-            'image.max'         => 'Ukuran foto sampul maksimal 5MB.',
+            'image.max'         => 'Ukuran foto sampul maksimal 10MB.',
             'photos.*.image'    => 'File galeri harus berupa gambar valid.',
-            'photos.*.max'      => 'Ukuran masing-masing foto maksimal 5MB.',
+            'photos.*.max'      => 'Ukuran masing-masing foto maksimal 10MB.',
         ]);
 
         $imagePath = $request->file('image')->store('gallery', 'public');
@@ -160,8 +160,8 @@ class GalleryController extends Controller
             'trip_date'         => 'nullable|date',
             'participant_count' => 'nullable|integer|min:1',
             'badge_text'        => 'nullable|string|max:100',
-            'image'             => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
-            'photos.*'          => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
+            'image'             => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
+            'photos.*'          => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
             'video_url'         => 'nullable|string',
             'video_caption'     => 'nullable|string|max:255',
             'is_featured'       => 'nullable|boolean',
@@ -170,7 +170,7 @@ class GalleryController extends Controller
         ], [
             'title.required'    => 'Judul dokumentasi wajib diisi.',
             'image.image'       => 'File sampul harus berupa gambar valid (JPG, PNG, WEBP).',
-            'image.max'         => 'Ukuran foto maksimal 5MB.',
+            'image.max'         => 'Ukuran foto maksimal 10MB.',
         ]);
 
         $imagePath = $documentation->image_path;

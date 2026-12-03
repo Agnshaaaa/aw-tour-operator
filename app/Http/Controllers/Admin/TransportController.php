@@ -91,12 +91,17 @@ class TransportController extends Controller
             'price_label' => ['nullable', 'string', 'max:160'],
             'description' => ['nullable', 'string', 'max:3000'],
             'features' => ['nullable', 'string', 'max:2000'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
             'image_url' => ['nullable', 'url', 'max:1000'],
             'unit_count' => ['nullable', 'integer', 'min:0', 'max:9999'],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
             'is_active' => ['nullable', 'boolean'],
             'remove_image' => ['nullable', 'boolean'],
+        ], [
+            'image.uploaded' => 'File gambar gagal diunggah. Ukuran file melebihi batas upload server PHP (upload_max_filesize).',
+            'image.image' => 'File yang dipilih harus berupa gambar yang valid.',
+            'image.mimes' => 'Format gambar harus JPG, JPEG, PNG, atau WEBP.',
+            'image.max' => 'Ukuran gambar armada maksimal 10 MB.',
         ]);
     }
 

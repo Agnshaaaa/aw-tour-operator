@@ -74,4 +74,19 @@ class AdminAuthTest extends TestCase
         $response->assertRedirect(route('admin.login'));
         $this->assertGuest();
     }
+
+    public function test_admin_can_view_dashboard_with_dark_ui_sections(): void
+    {
+        $admin = User::factory()->create([
+            'role' => 'admin',
+        ]);
+
+        $response = $this->actingAs($admin)->get(route('admin.dashboard'));
+
+        $response->assertOk()
+            ->assertSee('Tren Permintaan Quotation')
+            ->assertSee('Kalender Pemesanan')
+            ->assertSee('Quotation Terbaru')
+            ->assertSee('Aktivitas Terbaru');
+    }
 }

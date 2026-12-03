@@ -1,4 +1,4 @@
-﻿@extends('layouts.admin')
+@extends('layouts.admin')
 
 @section('title', 'Dokumentasi & Galeri Foto — Admin Panel')
 @section('page_title', 'Kelola Album Dokumentasi Foto & Video Rombongan')
@@ -6,7 +6,7 @@
 @section('content')
 
 {{-- TOP TOOLBAR --}}
-<div class="bg-[#101726] p-5 rounded-2xl border border-white/[0.06] shadow-xl space-y-4">
+<div class="bg-[#121218] p-5 rounded-2xl border border-white/10 shadow-xl space-y-4">
     <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
         
         {{-- Search & Filters --}}
@@ -14,17 +14,17 @@
             <div class="relative w-full sm:w-60">
                 <input type="text" name="search" value="{{ request('search') }}" 
                        placeholder="Cari judul / rombongan..." 
-                       class="block w-full bg-[#0B0F19] border border-white/[0.06] text-white placeholder-slate-500 rounded-xl px-4 py-2.5 text-xs focus:border-blue-500 focus:ring-1 focus:ring-blue-500 shadow-inner">
+                       class="block w-full bg-[#0A0A0E] border border-white/10 text-white placeholder-zinc-500 rounded-xl px-4 py-2.5 text-xs focus:border-blue-500 focus:ring-1 focus:ring-blue-500 shadow-inner">
                 @if(request('search'))
                     <a href="{{ route('admin.gallery.index', request()->except('search')) }}" 
-                       class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+                       class="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-300 hover:text-white">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </a>
                 @endif
             </div>
 
             <select name="destination_id" onchange="this.form.submit()" 
-                    class="bg-[#0B0F19] border border-white/[0.06] text-white rounded-xl px-3 py-2.5 text-xs focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                    class="bg-[#0A0A0E] border border-white/10 text-white rounded-xl px-3 py-2.5 text-xs focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
                 <option value="">Semua Destinasi</option>
                 @foreach($destinations as $dest)
                     <option value="{{ $dest->id }}" {{ request('destination_id') == $dest->id ? 'selected' : '' }}>
@@ -34,12 +34,12 @@
             </select>
 
             <select name="featured" onchange="this.form.submit()" 
-                    class="bg-[#0B0F19] border border-white/[0.06] text-white rounded-xl px-3 py-2.5 text-xs focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                    class="bg-[#0A0A0E] border border-white/10 text-white rounded-xl px-3 py-2.5 text-xs focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
                 <option value="">Semua Status</option>
                 <option value="1" {{ request('featured') === '1' ? 'selected' : '' }}>Featured Saja</option>
             </select>
 
-            <button type="submit" class="px-4 py-2.5 bg-[#0B0F19] hover:bg-[#151e33] text-slate-300 text-xs font-semibold rounded-xl border border-white/[0.06] transition-colors">
+            <button type="submit" class="px-4 py-2.5 bg-[#0A0A0E] hover:bg-[#1B1B24] text-zinc-200 text-xs font-semibold rounded-xl border border-white/10 transition-colors">
                 Filter
             </button>
         </form>
@@ -58,12 +58,12 @@
 
 {{-- GALLERY GRID CARDS --}}
 @if($documentations->isEmpty())
-    <div class="bg-[#101726] rounded-2xl p-12 border border-white/[0.06] text-center space-y-3 shadow-xl">
-        <div class="w-12 h-12 rounded-2xl bg-[#0B0F19] text-blue-400 flex items-center justify-center mx-auto border border-white/[0.06]">
+    <div class="bg-[#121218] rounded-2xl p-12 border border-white/10 text-center space-y-3 shadow-xl">
+        <div class="w-12 h-12 rounded-2xl bg-[#0A0A0E] text-blue-400 flex items-center justify-center mx-auto border border-white/10">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         </div>
         <h3 class="text-white font-bold text-base">Belum Ada Album Dokumentasi</h3>
-        <p class="text-xs text-slate-400 max-w-sm mx-auto">
+        <p class="text-xs text-zinc-300 max-w-sm mx-auto">
             Buat album dokumentasi perjalanan rombongan dengan banyak foto dan video untuk ditampilkan di website publik.
         </p>
         <div class="pt-2">
@@ -86,10 +86,10 @@
                 $photoCount = $doc->media->where('type', 'image')->count();
                 $videoCount = $doc->media->where('type', 'video')->count();
             @endphp
-            <div class="bg-[#101726] border border-white/[0.06] rounded-2xl overflow-hidden shadow-xl hover:border-blue-500/30 transition-all flex flex-col justify-between group">
+            <div class="bg-[#121218] border border-white/10 rounded-2xl overflow-hidden shadow-xl hover:border-blue-500/30 transition-all flex flex-col justify-between group">
                 <div>
                     {{-- Thumbnail with Badges --}}
-                    <div class="relative aspect-[4/3] bg-[#080B14] overflow-hidden cursor-pointer"
+                    <div class="relative aspect-[4/3] bg-[#050507] overflow-hidden cursor-pointer"
                          @click="openModal({{ json_encode([
                              'title' => $doc->title,
                              'destination' => $doc->destination ? $doc->destination->name : null,
@@ -120,14 +120,14 @@
                                 <span></span>
                             @endif
 
-                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold shadow {{ $doc->is_active ? 'bg-emerald-500 text-slate-950' : 'bg-slate-700 text-slate-300' }}">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold shadow {{ $doc->is_active ? 'bg-emerald-500 text-slate-950' : 'bg-slate-700 text-zinc-200' }}">
                                 {{ $doc->is_active ? 'Aktif' : 'Draft' }}
                             </span>
                         </div>
 
                         {{-- Multi-Media Count Pill --}}
                         <div class="absolute bottom-2.5 right-2.5">
-                            <span class="px-2.5 py-1 rounded-full bg-[#0B0F19]/90 text-blue-300 font-bold text-[10px] border border-blue-500/30 backdrop-blur-md shadow flex items-center gap-1.5">
+                            <span class="px-2.5 py-1 rounded-full bg-[#0A0A0E]/90 text-blue-300 font-bold text-[10px] border border-blue-500/30 backdrop-blur-md shadow flex items-center gap-1.5">
                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                                 <span>{{ max(1, $photoCount) }}</span>
                                 @if($videoCount > 0)
@@ -143,7 +143,7 @@
                         {{-- Destinasi Pill --}}
                         @if($doc->destination)
                             <div class="absolute bottom-2.5 left-2.5">
-                                <span class="px-2 py-0.5 rounded-md bg-[#0B0F19]/90 text-white font-semibold text-[10px] border border-white/[0.06] backdrop-blur-sm flex items-center gap-1">
+                                <span class="px-2 py-0.5 rounded-md bg-[#0A0A0E]/90 text-white font-semibold text-[10px] border border-white/10 backdrop-blur-sm flex items-center gap-1">
                                     <svg class="w-3 h-3 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                                     {{ $doc->destination->name }}
                                 </span>
@@ -160,7 +160,7 @@
                 </div>
 
                 {{-- Action Buttons --}}
-                <div class="p-3 bg-[#0B0F19] border-t border-white/[0.06] flex items-center justify-between gap-2">
+                <div class="p-3 bg-[#0A0A0E] border-t border-white/10 flex items-center justify-between gap-2">
                     <a href="{{ route('admin.gallery.edit', $doc->id) }}" 
                        class="flex-1 py-2 px-3 rounded-xl bg-blue-600/10 hover:bg-blue-600 text-blue-400 hover:text-white border border-blue-500/20 text-xs font-semibold text-center transition-all flex items-center justify-center gap-1.5 shadow-sm">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
@@ -185,22 +185,22 @@
         <div x-show="previewModal" 
              x-cloak 
              @keydown.escape.window="previewModal = false"
-             class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#080B14]/80 backdrop-blur-md">
+             class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050507]/80 backdrop-blur-md">
             
             <div class="absolute inset-0" @click="previewModal = false"></div>
 
-            <div class="relative z-10 max-w-4xl w-full bg-[#101726] border border-white/[0.06] rounded-2xl p-6 shadow-2xl text-white space-y-4 max-h-[90vh] overflow-y-auto"
+            <div class="relative z-10 max-w-4xl w-full bg-[#121218] border border-white/10 rounded-2xl p-6 shadow-2xl text-white space-y-4 max-h-[90vh] overflow-y-auto"
                  @click.stop>
                 
-                <div class="flex items-center justify-between border-b border-white/[0.06] pb-3.5">
+                <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
                     <div>
                         <h3 class="text-base font-bold text-white" x-text="activeDoc ? activeDoc.title : ''"></h3>
-                        <p class="text-xs text-slate-400 flex items-center gap-1 mt-0.5" x-show="activeDoc && activeDoc.destination">
+                        <p class="text-xs text-zinc-300 flex items-center gap-1 mt-0.5" x-show="activeDoc && activeDoc.destination">
                             <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
                             <span x-text="activeDoc ? activeDoc.destination : ''"></span>
                         </p>
                     </div>
-                    <button @click="previewModal = false" class="text-slate-400 hover:text-white p-1 rounded-lg">
+                    <button @click="previewModal = false" class="text-zinc-300 hover:text-white p-1 rounded-lg">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
@@ -208,12 +208,12 @@
                 {{-- Media Grid in Modal --}}
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
                     <template x-for="media in (activeDoc ? activeDoc.media : [])" :key="media.id">
-                        <div class="rounded-xl overflow-hidden bg-[#0B0F19] border border-white/[0.06] aspect-video relative group">
+                        <div class="rounded-xl overflow-hidden bg-[#0A0A0E] border border-white/10 aspect-video relative group">
                             <template x-if="media.type === 'image'">
                                 <img :src="media.url" :alt="media.caption" class="w-full h-full object-cover">
                             </template>
                             <template x-if="media.type === 'video'">
-                                <div class="w-full h-full flex flex-col items-center justify-center bg-[#0B0F19] p-2 text-center">
+                                <div class="w-full h-full flex flex-col items-center justify-center bg-[#0A0A0E] p-2 text-center">
                                     <template x-if="media.is_youtube">
                                         <iframe :src="media.youtube_embed" class="w-full h-full rounded-xl" frameborder="0" allowfullscreen></iframe>
                                     </template>
@@ -232,7 +232,7 @@
     </div>
 
     {{-- Pagination --}}
-    <div class="mt-6 pt-4 border-t border-white/[0.04]">
+    <div class="mt-6 pt-4 border-t border-white/10">
         {{ $documentations->links() }}
     </div>
 @endif

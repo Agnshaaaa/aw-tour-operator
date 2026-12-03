@@ -54,7 +54,25 @@ class DashboardController extends Controller
             ->values()
             ->toArray();
 
-        // 5. Data Aktivitas Terbaru
+        // 5. Tren Permintaan Quotation 14 Hari Terakhir (Data Real)
+        $trendStart = now()->subDays(13)->startOfDay();
+        $dailyCounts = CustomRequest::where('created_at', '>=', $trendStart)
+            ->get(['created_at'])
+            ->groupBy(fn($item) => $item->created_at->format('Y-m-d'))
+            ->map->count();
+
+        $dailyTrend = [];
+        for ($i = 13; $i >= 0; $i--) {
+            $date = now()->subDays($i);
+            $key = $date->format('Y-m-d');
+            $dailyTrend[] = [
+                'date'  => $date->format('d M'),
+                'label' => $date->format('j M'),
+                'count' => (int) ($dailyCounts[$key] ?? 0),
+            ];
+        }
+
+        // 6. Data Aktivitas Terbaru
         $activities = [];
         foreach ($recentRequests->take(4) as $req) {
             if ($req->status === 'confirmed') {
@@ -82,6 +100,6 @@ class DashboardController extends Controller
             ];
         }
 
-        return view('admin.dashboard', compact('stats', 'recentRequests', 'upcomingBookings', 'bookedDateDays', 'activities'));
+        return view('admin.dashboard', compact('stats', 'recentRequests', 'upcomingBookings', 'bookedDateDays', 'dailyTrend', 'activities'));
     }
 }
