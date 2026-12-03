@@ -72,6 +72,36 @@ class AdminContentManagementTest extends TestCase
         ]);
     }
 
+    public function test_admin_can_create_and_edit_transport_without_explicit_display_group(): void
+    {
+        $admin = $this->admin();
+
+        $this->actingAs($admin)->get(route('admin.transports.create'))
+            ->assertOk()
+            ->assertSee('name="display_group"', false);
+
+        $this->actingAs($admin)->post(route('admin.transports.store'), [
+            'name' => 'Elf Long',
+            'capacity' => '18 seat',
+            'is_active' => '1',
+        ])->assertRedirect(route('admin.transports.index'));
+
+        $offering = TransportOffering::where('name', 'Elf Long')->firstOrFail();
+        $this->assertSame('vehicle', $offering->display_group);
+
+        $this->actingAs($admin)->put(route('admin.transports.update', $offering->id), [
+            'name' => 'Elf Long Updated',
+            'capacity' => '19 seat',
+            'is_active' => '1',
+        ])->assertRedirect(route('admin.transports.index'));
+
+        $this->assertDatabaseHas('transport_offerings', [
+            'id' => $offering->id,
+            'name' => 'Elf Long Updated',
+            'display_group' => 'vehicle',
+        ]);
+    }
+
     public function test_guest_cannot_manage_transport_content(): void
     {
         $this->get(route('admin.transports.index'))->assertRedirect(route('admin.login'));

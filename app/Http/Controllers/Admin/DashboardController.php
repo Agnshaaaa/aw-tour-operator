@@ -44,6 +44,44 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
-        return view('admin.dashboard', compact('stats', 'recentRequests', 'upcomingBookings'));
+        // 4. Data Kalender Bulan Berjalan
+        $startOfMonth = now()->startOfMonth();
+        $endOfMonth = now()->endOfMonth();
+        $bookedDateDays = BookedDate::whereBetween('booked_date', [$startOfMonth->toDateString(), $endOfMonth->toDateString()])
+            ->pluck('booked_date')
+            ->map(fn($d) => \Carbon\Carbon::parse($d)->day)
+            ->unique()
+            ->values()
+            ->toArray();
+
+        // 5. Data Aktivitas Terbaru
+        $activities = [];
+        foreach ($recentRequests->take(4) as $req) {
+            if ($req->status === 'confirmed') {
+                $activities[] = [
+                    'type' => 'confirmed',
+                    'title' => 'Pemesanan dikonfirmasi untuk ' . $req->client_name,
+                    'time' => $req->updated_at ? $req->updated_at->diffForHumans() : 'Baru saja',
+                    'icon' => 'check',
+                ];
+            } else {
+                $activities[] = [
+                    'type' => 'new',
+                    'title' => 'Quotation baru dari ' . $req->client_name . ($req->institution_name ? ' (' . $req->institution_name . ')' : ''),
+                    'time' => $req->created_at ? $req->created_at->diffForHumans() : 'Baru saja',
+                    'icon' => 'document',
+                ];
+            }
+        }
+        foreach ($upcomingBookings->take(2) as $booking) {
+            $activities[] = [
+                'type' => 'calendar',
+                'title' => 'Tanggal terpesan: ' . ($booking->label ?? 'Pemesanan') . ' (' . $booking->booked_date->format('d M') . ')',
+                'time' => $booking->created_at ? $booking->created_at->diffForHumans() : 'Hari ini',
+                'icon' => 'calendar',
+            ];
+        }
+
+        return view('admin.dashboard', compact('stats', 'recentRequests', 'upcomingBookings', 'bookedDateDays', 'activities'));
     }
 }

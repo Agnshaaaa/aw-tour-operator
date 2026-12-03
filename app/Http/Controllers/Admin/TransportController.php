@@ -27,6 +27,7 @@ class TransportController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $this->validated($request);
+        $validated['display_group'] = $validated['display_group'] ?? 'vehicle';
         $validated['slug'] = $this->uniqueSlug($validated['name']);
         $validated['features'] = $this->parseFeatures($request->input('features'));
         $validated['is_active'] = $request->boolean('is_active');
@@ -49,6 +50,7 @@ class TransportController extends Controller
     {
         $offering = TransportOffering::findOrFail($id);
         $validated = $this->validated($request);
+        $validated['display_group'] = $validated['display_group'] ?? ($offering->display_group ?: 'vehicle');
         if ($validated['name'] !== $offering->name) {
             $validated['slug'] = $this->uniqueSlug($validated['name'], $offering->id);
         }
@@ -84,7 +86,7 @@ class TransportController extends Controller
     {
         return $request->validate([
             'name' => ['required', 'string', 'max:120'],
-            'display_group' => ['required', 'in:vehicle,body_type'],
+            'display_group' => ['nullable', 'in:vehicle,body_type'],
             'capacity' => ['nullable', 'string', 'max:120'],
             'price_label' => ['nullable', 'string', 'max:160'],
             'description' => ['nullable', 'string', 'max:3000'],
