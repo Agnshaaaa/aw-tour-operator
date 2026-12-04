@@ -198,6 +198,149 @@ php artisan test
 
 ---
 
+## 🚀 Deployment ke Production (Hostinger)
+
+Platform ini di-hosting di **Hostinger** dengan domain **aw-top.com** menggunakan auto-deploy dari GitHub.
+
+### ⚙️ Prasyarat Deployment
+
+- Git repository terhubung ke GitHub
+- Hostinger auto-deploy dikonfigurasi untuk pull dari branch `main`/`master`
+- Domain sudah pointing ke Hostinger
+- Database MySQL/PostgreSQL sudah dibuat di Hostinger
+- SSL Certificate aktif (HTTPS)
+
+---
+
+### 📦 Cara 1: Deployment Manual
+
+#### **Langkah-langkah:**
+
+```bash
+# 1. Pastikan di branch main/master
+git checkout main
+git pull origin main
+
+# 2. Build production assets
+npm install
+npm run build
+
+# 3. Verifikasi build berhasil
+ls -la public/build/assets/
+# Harus ada file: app-HASH.css dan app-HASH.js
+
+# 4. Stage semua perubahan
+git add .
+
+# 5. Commit dengan pesan deskriptif
+git commit -m "feat: add new feature XYZ"
+
+# 6. Push ke GitHub (trigger auto-deploy)
+git push origin main
+
+# 7. Tunggu 1-2 menit untuk Hostinger auto-deploy
+
+# 8. Verifikasi di browser
+# Buka https://aw-top.com dan test fitur
+```
+
+#### **Post-Deployment (via SSH Hostinger):**
+
+```bash
+# Login SSH
+ssh u123456@aw-top.com -p 65002
+
+# Masuk ke directory project
+cd domains/aw-top.com/public_html
+
+# Clear dan cache ulang
+php artisan config:clear
+php artisan cache:clear
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+
+# Run migrations (jika ada perubahan database)
+php artisan migrate --force
+
+# Check logs untuk error
+tail -f storage/logs/laravel.log
+```
+
+---
+
+### 🤖 Cara 2: Deployment Otomatis (Menggunakan Script)
+
+Gunakan script `deploy.sh` untuk otomasi proses deployment.
+
+#### **Setup Awal (Sekali Saja):**
+
+```bash
+# Pastikan script executable
+chmod +x deploy.sh
+```
+
+#### **Cara Pakai:**
+
+```bash
+# Format:
+./deploy.sh "commit message"
+
+# Contoh:
+./deploy.sh "feat: add booking form validation"
+./deploy.sh "fix: resolve calendar display bug"
+./deploy.sh "chore: update dependencies"
+```
+
+#### **Apa yang Dilakukan Script:**
+
+Script ini akan otomatis:
+1. ✅ Check apakah di branch yang benar
+2. ✅ Pull latest changes dari origin
+3. ✅ Install npm dependencies (jika ada perubahan)
+4. ✅ Build production assets (`npm run build`)
+5. ✅ Verifikasi build berhasil (CSS & JS exist)
+6. ✅ Stage semua perubahan (`git add .`)
+7. ✅ Commit dengan message yang Anda berikan
+8. ✅ Push ke GitHub (`git push origin main`)
+9. ✅ Tampilkan summary dan next steps
+
+#### **Output Script:**
+
+```bash
+$ ./deploy.sh "feat: add new feature"
+
+[INFO] Starting pre-deployment checks...
+[INFO] Pulling latest changes from origin...
+[INFO] Checking dependencies...
+[INFO] Building production assets...
+[INFO] Running: npm run build
+✓ built in 3.21s
+[INFO] Build successful: 1 CSS file(s), 1 JS file(s)
+[INFO] Staging changes...
+[INFO] Committing changes...
+[INFO] Pushing to GitHub (origin main)...
+
+============================================================
+[INFO] Deployment initiated successfully!
+============================================================
+
+[INFO] Next steps:
+  1. Hostinger will auto-deploy from GitHub
+  2. Wait ~1-2 minutes for deployment to complete
+  3. Visit: https://aw-top.com
+  4. Test critical features
+
+[INFO] Post-deploy commands (SSH to Hostinger):
+  php artisan config:cache
+  php artisan route:cache
+  tail -f storage/logs/laravel.log
+
+[INFO] Done! 🚀
+```
+
+---
+
 ## 📄 Lisensi
 
 Proyek ini dirilis di bawah naungan lisensi [MIT License](LICENSE).
