@@ -27,7 +27,7 @@ class AdminDestinationsTest extends TestCase
             'name'        => 'Studi Tour',
             'slug'        => 'studi-tour',
             'description' => 'Paket edukasi dan studi tour',
-            'order'       => 1,
+            'sort_order'  => 1,
             'is_active'   => true,
         ]);
     }
@@ -55,10 +55,10 @@ class AdminDestinationsTest extends TestCase
     public function test_admin_can_filter_destinations_by_category_and_status(): void
     {
         $cat2 = Category::create([
-            'name'      => 'Family Gathering',
-            'slug'      => 'family-gathering',
-            'order'     => 2,
-            'is_active' => true,
+            'name'       => 'Family Gathering',
+            'slug'       => 'family-gathering',
+            'sort_order' => 2,
+            'is_active'  => true,
         ]);
 
         Destination::create([

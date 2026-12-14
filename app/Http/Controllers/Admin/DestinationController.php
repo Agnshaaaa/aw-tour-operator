@@ -48,7 +48,7 @@ class DestinationController extends Controller
         }
 
         $destinations = $query->paginate(10)->withQueryString();
-        $categories = Category::orderBy('order')->get();
+        $categories = Category::ordered()->get();
 
         return view('admin.destinations.index', compact('destinations', 'categories'));
     }
@@ -58,7 +58,7 @@ class DestinationController extends Controller
      */
     public function create()
     {
-        $categories = Category::orderBy('order')->get();
+        $categories = Category::ordered()->get();
         return view('admin.destinations.create', compact('categories'));
     }
 
@@ -148,7 +148,7 @@ class DestinationController extends Controller
     public function edit(int $id)
     {
         $destination = Destination::with('detail')->findOrFail($id);
-        $categories = Category::orderBy('order')->get();
+        $categories = Category::ordered()->get();
 
         return view('admin.destinations.edit', compact('destination', 'categories'));
     }
