@@ -215,4 +215,37 @@ class AdminDestinationsTest extends TestCase
         $response->assertSessionHas('success');
         $this->assertDatabaseMissing('destinations', ['id' => $dest->id]);
     }
+
+    public function test_admin_gets_friendly_error_when_deleting_referenced_destination(): void
+    {
+        $dest = Destination::create([
+            'category_id'       => $this->category->id,
+            'name'              => 'Destinasi Custom / Request',
+            'slug'              => 'custom-request-destination',
+            'location'          => 'Sesuai Permintaan Klien',
+            'short_description' => 'Destinasi custom.',
+            'min_price'         => 0,
+            'min_pax'           => 1,
+            'is_active'         => true,
+        ]);
+
+        \App\Models\CustomRequest::create([
+            'destination_id'   => $dest->id,
+            'ticket_number'    => 'AW-20261223-0001',
+            'client_name'      => 'Budi',
+            'institution_name' => 'ITS',
+            'phone'            => '08123456789',
+            'event_type'       => 'Studi Tour',
+            'event_date'       => '2026-12-30',
+            'pax'              => 40,
+            'transport_mode'   => 'Big Bus',
+            'status'           => 'pending',
+        ]);
+
+        $response = $this->actingAs($this->admin)->delete(route('admin.destinations.destroy', $dest->id));
+
+        $response->assertRedirect(route('admin.destinations.index'));
+        $response->assertSessionHas('error');
+        $this->assertDatabaseHas('destinations', ['id' => $dest->id]);
+    }
 }

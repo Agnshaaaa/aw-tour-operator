@@ -130,7 +130,7 @@
                                 Edit
                             </a>
                             <form action="{{ route('admin.destinations.destroy', $dest->id) }}" method="POST" class="inline-block"
-                                  onsubmit="return confirm('Hapus destinasi wisata &quot;{{ $dest->name }}&quot; secara permanen?');">
+                                  onsubmit="return confirm('Hapus destinasi wisata &quot;{{ addslashes($dest->name) }}&quot; secara permanen?');">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="p-1.5 text-zinc-300 hover:text-rose-400 rounded-xl hover:bg-rose-500/10 transition-colors" title="Hapus Destinasi">

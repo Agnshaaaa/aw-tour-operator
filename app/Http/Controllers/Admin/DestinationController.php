@@ -86,8 +86,11 @@ class DestinationController extends Controller
             // Detail fields
             'inclusions' => 'nullable|string',
             'exclusions' => 'nullable|string',
-            'itinerary'  => 'nullable|string',
             'notes'      => 'nullable|string',
+        ], [
+            'cover_image.uploaded' => 'Foto cover gagal diunggah (melebihi batas upload server PHP).',
+            'cover_image.image'    => 'File cover harus berupa gambar valid (JPG, PNG, WEBP).',
+            'cover_image.max'      => 'Ukuran foto cover maksimal 10MB.',
         ]);
 
         // Generate slug unik
@@ -116,10 +119,10 @@ class DestinationController extends Controller
 
         // Parse detail inclusions & exclusions jika format baris baru
         $inclusions = $request->filled('inclusions')
-            ? array_filter(array_map('trim', explode("\n", str_replace("\r", "", $request->inclusions))))
+            ? array_values(array_filter(array_map('trim', explode("\n", str_replace("\r", "", $request->inclusions)))))
             : null;
         $exclusions = $request->filled('exclusions')
-            ? array_filter(array_map('trim', explode("\n", str_replace("\r", "", $request->exclusions))))
+            ? array_values(array_filter(array_map('trim', explode("\n", str_replace("\r", "", $request->exclusions)))))
             : null;
 
         DestinationDetail::create([
@@ -178,7 +181,16 @@ class DestinationController extends Controller
             'inclusions'        => 'nullable|string',
             'exclusions'        => 'nullable|string',
             'notes'             => 'nullable|string',
+        ], [
+            'cover_image.uploaded' => 'Foto cover gagal diunggah (melebihi batas upload server PHP).',
+            'cover_image.image'    => 'File cover harus berupa gambar valid (JPG, PNG, WEBP).',
+            'cover_image.max'      => 'Ukuran foto cover maksimal 10MB.',
         ]);
+
+        if (empty($validated['category_id'])) {
+            $validated['category_id'] = $destination->category_id ?? Category::ordered()->value('id');
+        }
+        $validated['location_type'] = $validated['location_type'] ?? ($destination->location_type ?? 'lokal');
 
         // Slug update jika nama berubah
         if ($validated['name'] !== $destination->name) {
@@ -207,10 +219,10 @@ class DestinationController extends Controller
 
         // Update detail
         $inclusions = $request->filled('inclusions')
-            ? array_filter(array_map('trim', explode("\n", str_replace("\r", "", $request->inclusions))))
+            ? array_values(array_filter(array_map('trim', explode("\n", str_replace("\r", "", $request->inclusions)))))
             : null;
         $exclusions = $request->filled('exclusions')
-            ? array_filter(array_map('trim', explode("\n", str_replace("\r", "", $request->exclusions))))
+            ? array_values(array_filter(array_map('trim', explode("\n", str_replace("\r", "", $request->exclusions)))))
             : null;
 
         if ($destination->detail) {
@@ -242,11 +254,30 @@ class DestinationController extends Controller
         $destination = Destination::findOrFail($id);
         $name = $destination->name;
 
-        // Detail dihapus jika ada
-        if ($destination->detail) {
-            $destination->detail->delete();
+        $requestCount = $destination->customRequests()->count();
+        $openTripCount = $destination->openTrips()->count();
+
+        if ($requestCount > 0 || $openTripCount > 0) {
+            return redirect()->route('admin.destinations.index')->with(
+                'error',
+                'Destinasi "' . $name . '" tidak dapat dihapus karena masih terhubung dengan '
+                . $requestCount . ' permintaan quotation dan ' . $openTripCount . ' jadwal open trip. '
+                . 'Jika tidak ingin ditampilkan di website, edit destinasi lalu nonaktifkan statusnya.'
+            );
         }
-        $destination->delete();
+
+        try {
+            // Detail dihapus jika ada
+            if ($destination->detail) {
+                $destination->detail->delete();
+            }
+            $destination->delete();
+        } catch (\Illuminate\Database\QueryException $e) {
+            return redirect()->route('admin.destinations.index')->with(
+                'error',
+                'Destinasi "' . $name . '" tidak dapat dihapus karena masih direferensikan oleh data lain.'
+            );
+        }
 
         return redirect()->route('admin.destinations.index')
             ->with('success', 'Destinasi wisata "' . $name . '" berhasil dihapus.');
