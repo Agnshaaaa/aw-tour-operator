@@ -68,23 +68,33 @@ class GalleryController extends Controller
             'trip_date'         => 'nullable|date',
             'participant_count' => 'nullable|integer|min:1',
             'badge_text'        => 'nullable|string|max:100',
-            'image'             => 'required|image|mimes:jpeg,png,jpg,webp|max:10240',
+            'image'             => 'required_without:video_url|nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
             'photos.*'          => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
-            'video_url'         => 'nullable|string',
+            'video_url'         => 'nullable|url|max:1000',
             'video_caption'     => 'nullable|string|max:255',
             'is_featured'       => 'nullable|boolean',
             'is_active'         => 'nullable|boolean',
             'sort_order'        => 'nullable|integer',
         ], [
-            'title.required'    => 'Judul dokumentasi wajib diisi.',
-            'image.required'    => 'Foto sampul (cover) wajib diunggah.',
-            'image.image'       => 'File sampul harus berupa gambar valid (JPG, PNG, WEBP).',
-            'image.max'         => 'Ukuran foto sampul maksimal 10MB.',
-            'photos.*.image'    => 'File galeri harus berupa gambar valid.',
-            'photos.*.max'      => 'Ukuran masing-masing foto maksimal 10MB.',
+            'title.required'         => 'Judul dokumentasi wajib diisi.',
+            'image.required_without' => 'Foto sampul wajib diunggah jika tidak menyertakan link video YouTube.',
+            'image.uploaded'         => 'Foto sampul gagal diunggah (melebihi batas upload server PHP).',
+            'image.image'            => 'File sampul harus berupa gambar valid (JPG, PNG, WEBP).',
+            'image.max'              => 'Ukuran foto sampul maksimal 10MB.',
+            'photos.*.image'         => 'File galeri harus berupa gambar valid.',
+            'photos.*.max'           => 'Ukuran masing-masing foto maksimal 10MB.',
+            'video_url.url'          => 'Link video harus berupa URL yang valid (contoh: https://youtu.be/...).',
         ]);
 
-        $imagePath = $request->file('image')->store('gallery', 'public');
+        $hasUploadedCover = $request->hasFile('image');
+        if ($hasUploadedCover) {
+            $imagePath = $request->file('image')->store('gallery', 'public');
+        } else {
+            $youtubeId = DocumentationMedia::extractYoutubeId($validated['video_url'] ?? null);
+            $imagePath = $youtubeId
+                ? "https://img.youtube.com/vi/{$youtubeId}/hqdefault.jpg"
+                : 'images/Bromo.jpg';
+        }
 
         $doc = Documentation::create([
             'title'             => $validated['title'],
@@ -99,13 +109,15 @@ class GalleryController extends Controller
             'sort_order'        => $validated['sort_order'] ?? 0,
         ]);
 
-        // Simpan foto cover juga sebagai item media pertama
-        $doc->media()->create([
-            'type'       => 'image',
-            'file_path'  => $imagePath,
-            'caption'    => 'Foto Sampul: ' . $doc->title,
-            'sort_order' => 1,
-        ]);
+        // Simpan foto cover sebagai item media pertama hanya jika file cover diunggah
+        if ($hasUploadedCover) {
+            $doc->media()->create([
+                'type'       => 'image',
+                'file_path'  => $imagePath,
+                'caption'    => 'Foto Sampul: ' . $doc->title,
+                'sort_order' => 1,
+            ]);
+        }
 
         // 2. Upload Multi Photos (Koleksi Foto Album)
         if ($request->hasFile('photos')) {
@@ -176,7 +188,7 @@ class GalleryController extends Controller
         $imagePath = $documentation->image_path;
 
         if ($request->hasFile('image')) {
-            if ($imagePath && !str_starts_with($imagePath, 'images/') && Storage::disk('public')->exists($imagePath)) {
+            if ($imagePath && !str_starts_with($imagePath, 'images/') && !str_starts_with($imagePath, 'http://') && !str_starts_with($imagePath, 'https://') && Storage::disk('public')->exists($imagePath)) {
                 Storage::disk('public')->delete($imagePath);
             }
             $imagePath = $request->file('image')->store('gallery', 'public');
@@ -247,7 +259,7 @@ class GalleryController extends Controller
         $documentation = Documentation::with('media')->findOrFail($id);
 
         // Hapus file cover
-        if ($documentation->image_path && !str_starts_with($documentation->image_path, 'images/') && Storage::disk('public')->exists($documentation->image_path)) {
+        if ($documentation->image_path && !str_starts_with($documentation->image_path, 'images/') && !str_starts_with($documentation->image_path, 'http://') && !str_starts_with($documentation->image_path, 'https://') && Storage::disk('public')->exists($documentation->image_path)) {
             Storage::disk('public')->delete($documentation->image_path);
         }
 

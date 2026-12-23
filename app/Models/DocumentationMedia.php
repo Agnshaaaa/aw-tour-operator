@@ -71,6 +71,19 @@ class DocumentationMedia extends Model
         );
     }
 
+    public static function extractYoutubeId(?string $url): ?string
+    {
+        if (!$url) {
+            return null;
+        }
+
+        if (preg_match('/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/ ]{11})/i', $url, $matches)) {
+            return $matches[1];
+        }
+
+        return null;
+    }
+
     /**
      * Accessor untuk YouTube Embed URL.
      */
@@ -80,13 +93,8 @@ class DocumentationMedia extends Model
             return null;
         }
 
-        $url = $this->file_path;
-        $videoId = null;
+        $videoId = self::extractYoutubeId($this->file_path);
 
-        if (preg_match('/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/ ]{11})/i', $url, $matches)) {
-            $videoId = $matches[1];
-        }
-
-        return $videoId ? "https://www.youtube.com/embed/{$videoId}?autoplay=1&rel=0" : $url;
+        return $videoId ? "https://www.youtube.com/embed/{$videoId}?autoplay=1&rel=0" : $this->file_path;
     }
 }

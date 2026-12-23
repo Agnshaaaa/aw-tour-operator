@@ -109,4 +109,23 @@ class GalleryAlbumTest extends TestCase
         $response->assertRedirect();
         $this->assertSame(0, $doc->fresh()->media()->count());
     }
+
+    public function test_admin_can_create_youtube_only_album_without_cover_image(): void
+    {
+        $admin = $this->admin();
+
+        $response = $this->actingAs($admin)->post(route('admin.gallery.store'), [
+            'title'         => 'Aftermovie Tour YouTube',
+            'video_url'     => 'https://youtu.be/m_-VpzzjNqw?si=WoPL2shRrMValXox',
+            'video_caption' => 'Video Dokumentasi YouTube',
+            'is_active'     => '1',
+        ]);
+
+        $response->assertRedirect(route('admin.gallery.index'));
+
+        $doc = Documentation::where('title', 'Aftermovie Tour YouTube')->firstOrFail();
+        $this->assertSame('https://img.youtube.com/vi/m_-VpzzjNqw/hqdefault.jpg', $doc->image_path);
+        $this->assertSame(1, $doc->videos()->count());
+        $this->assertSame('https://www.youtube.com/embed/m_-VpzzjNqw?autoplay=1&rel=0', $doc->videos()->first()->youtube_embed_url);
+    }
 }

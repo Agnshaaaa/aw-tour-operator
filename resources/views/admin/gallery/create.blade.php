@@ -59,12 +59,12 @@
             {{-- SECTION: 1. FOTO SAMPUL UTAMA (COVER) --}}
             <div class="sm:col-span-2 pt-4 border-t border-white/10 space-y-2" x-data="{ previewCover: null }">
                 <label class="block text-xs font-medium text-zinc-200">
-                    1. Foto Sampul Utama (Cover Card) <span class="text-rose-400">*</span>
+                    1. Foto Sampul Utama (Cover Card) <span class="text-zinc-400 font-normal">(Opsional jika mengisi link YouTube)</span>
                 </label>
-                <p class="text-[11px] text-zinc-300">Foto utama yang akan tampil di kartu luar dan Hero Showcase.</p>
+                <p class="text-[11px] text-zinc-300">Foto utama yang tampil di kartu luar &amp; Hero Showcase. Jika dikosongkan dan Anda mengisi link YouTube di bawah, thumbnail YouTube dipakai otomatis.</p>
                 
                 <div class="border-2 border-dashed border-white/10 hover:border-blue-500/50 rounded-2xl p-5 text-center transition-colors bg-[#0A0A0E]">
-                    <input type="file" name="image" required accept="image/*" id="cover-upload" class="hidden"
+                    <input type="file" name="image" accept="image/*" id="cover-upload" class="hidden"
                            @change="
                                 const file = $event.target.files[0];
                                 if (file) {
@@ -78,7 +78,7 @@
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                             </div>
                             <span class="text-xs font-semibold text-white block">Klik untuk memilih foto sampul</span>
-                            <span class="text-[10px] text-zinc-400 block">Format: JPG, PNG, WEBP (Maksimal 5MB)</span>
+                            <span class="text-[10px] text-zinc-400 block">Format: JPG, PNG, WEBP (Maksimal 10MB)</span>
                         </label>
                     </template>
 
@@ -92,6 +92,9 @@
                         </div>
                     </template>
                 </div>
+                @error('image')
+                    <span class="text-rose-400 text-xs mt-1 block">{{ $message }}</span>
+                @enderror
             </div>
 
             {{-- SECTION: 2. MULTI-UPLOAD FOTO GALERI ALBUM --}}
@@ -116,6 +119,9 @@
                         <span class="text-[10px] text-zinc-400 block">Mendukung upload banyak file gambar</span>
                     </label>
                 </div>
+                @error('photos.*')
+                    <span class="text-rose-400 text-xs mt-1 block">{{ $message }}</span>
+                @enderror
             </div>
 
             {{-- SECTION: 3. VIDEO DOKUMENTASI (YOUTUBE / LINK) --}}
@@ -137,6 +143,9 @@
                     </div>
                 </div>
                 <span class="text-[10px] text-zinc-400 block">Video akan otomatis disematkan dan dapat diputar langsung di galeri publik.</span>
+                @error('video_url')
+                    <span class="text-rose-400 text-xs mt-1 block">{{ $message }}</span>
+                @enderror
             </div>
 
             {{-- Checkboxes Featured & Active --}}
