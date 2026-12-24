@@ -31,55 +31,55 @@
          @scroll.window="scrolled = (window.pageYOffset > 20)"
          class="absolute top-0 left-0 right-0 z-50 transition-all duration-300 w-full bg-slate-900/40 backdrop-blur-xl border-b border-white/10 shadow-lg">
         
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3">
             
             <!-- BRAND LOGO (Sebelah Kiri) -->
-            <a href="{{ route('home') }}" class="flex min-w-0 shrink-0 items-center gap-2.5 group">
+            <a href="{{ route('home') }}" class="flex min-w-0 shrink-0 items-center gap-2 group">
                 <img src="{{ asset('images/logo.png') }}" 
                      alt="AW Tour Operator Surabaya" 
-                     class="block h-7 w-auto max-w-[4.5rem] shrink-0 object-contain sm:h-8 sm:max-w-[5.5rem]"
+                     class="block h-6 w-auto max-w-[3.75rem] shrink-0 object-contain sm:h-7 sm:max-w-[4.25rem]"
                      onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
                 
-                <div class="hidden relative w-10 h-7 rounded-full bg-gradient-to-r from-[#00a3e0] to-[#006286] flex items-center justify-center shadow border border-[#80ee11]/40">
-                    <span class="font-extrabold text-xs text-[#80ee11] italic">AW</span>
+                <div class="hidden relative w-8 h-6 rounded-full bg-gradient-to-r from-[#00a3e0] to-[#006286] flex items-center justify-center shadow border border-[#80ee11]/40">
+                    <span class="font-extrabold text-[10px] text-[#80ee11] italic">AW</span>
                 </div>
 
                 <div class="flex flex-col">
-                    <span class="font-display font-bold text-base text-white tracking-wide group-hover:text-aw-gold transition-colors">
+                    <span class="font-display font-bold text-sm text-white tracking-wide group-hover:text-aw-gold transition-colors">
                         AW TOUR
                     </span>
                 </div>
             </a>
 
             <!-- DESKTOP NAVIGATION CAPSULE (Tengah) -->
-            <div class="hidden md:flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider px-3.5 py-1.5 rounded-full bg-[#1e293b]/70 backdrop-blur-md border border-white/10 shadow-lg shadow-black/20">
+            <div class="hidden md:flex items-center gap-0.5 text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#1e293b]/70 backdrop-blur-md border border-white/10 shadow-lg shadow-black/20">
                 <a href="{{ route('home') }}" 
-                   class="{{ request()->routeIs('home') ? 'border border-[#2dd4bf] bg-[#1e3a47]/60 text-white font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10' }} px-3.5 py-1 rounded-full transition-all">
+                   class="{{ request()->routeIs('home') ? 'border border-[#2dd4bf] bg-[#1e3a47]/60 text-white font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10' }} px-2.5 py-1 rounded-full transition-all">
                     Beranda
                 </a>
                 
                 <a href="{{ route('destinations.index') }}" 
-                   class="{{ request()->routeIs('destinations.*') ? 'border border-[#2dd4bf] bg-[#1e3a47]/60 text-white font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10' }} px-3.5 py-1 rounded-full transition-all">
+                   class="{{ request()->routeIs('destinations.*') ? 'border border-[#2dd4bf] bg-[#1e3a47]/60 text-white font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10' }} px-2.5 py-1 rounded-full transition-all">
                     Destinasi
                 </a>
 
                 <a href="{{ route('quotation.create') }}" 
-                   class="{{ request()->routeIs('quotation.*') ? 'border border-[#2dd4bf] bg-[#1e3a47]/60 text-white font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10' }} px-3.5 py-1 rounded-full transition-all">
+                   class="{{ request()->routeIs('quotation.*') ? 'border border-[#2dd4bf] bg-[#1e3a47]/60 text-white font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10' }} px-2.5 py-1 rounded-full transition-all">
                     Quotation
                 </a>
 
                 <a href="{{ route('calendar.index') }}" 
-                   class="{{ request()->routeIs('calendar.*') ? 'border border-[#2dd4bf] bg-[#1e3a47]/60 text-white font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10' }} px-3.5 py-1 rounded-full transition-all">
+                   class="{{ request()->routeIs('calendar.*') ? 'border border-[#2dd4bf] bg-[#1e3a47]/60 text-white font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10' }} px-2.5 py-1 rounded-full transition-all">
                     Kalender
                 </a>
 
                 <a href="{{ route('open-trips.index') }}" 
-                   class="{{ request()->routeIs('open-trips.*') ? 'border border-[#2dd4bf] bg-[#1e3a47]/60 text-white font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10' }} px-3.5 py-1 rounded-full transition-all">
+                   class="{{ request()->routeIs('open-trips.*') ? 'border border-[#2dd4bf] bg-[#1e3a47]/60 text-white font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10' }} px-2.5 py-1 rounded-full transition-all">
                     Open Trip
                 </a>
 
                 <a href="{{ route('transport.index') }}" 
-                   class="{{ request()->routeIs('transport.*') ? 'border border-[#2dd4bf] bg-[#1e3a47]/60 text-white font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10' }} px-3.5 py-1 rounded-full transition-all">
+                   class="{{ request()->routeIs('transport.*') ? 'border border-[#2dd4bf] bg-[#1e3a47]/60 text-white font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10' }} px-2.5 py-1 rounded-full transition-all">
                     Transportasi
                 </a>
             </div>
@@ -89,8 +89,8 @@
                 <a href="{{ $siteSettings->whatsapp_url }}?text={{ urlencode('Halo Admin AW Tour Surabaya, saya ingin konsultasi paket tour rombongan') }}" 
                    target="_blank"
                    rel="noopener"
-                   class="inline-flex items-center gap-1.5 bg-[#10b981] hover:bg-[#059669] text-slate-950 font-bold text-xs px-4 py-2 rounded-full shadow-md shadow-emerald-950/30 hover:scale-105 active:scale-95 transition-all">
-                    <svg class="w-4 h-4 fill-slate-950" viewBox="0 0 24 24">
+                   class="inline-flex items-center gap-1.5 bg-[#10b981] hover:bg-[#059669] text-slate-950 font-bold text-[11px] px-3 py-1.5 rounded-full shadow-md shadow-emerald-950/30 hover:scale-105 active:scale-95 transition-all">
+                    <svg class="w-3.5 h-3.5 fill-slate-950" viewBox="0 0 24 24">
                         <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-1.157 4.228 4.223-1.111z"/>
                     </svg>
                     <span>Admin WA</span>
@@ -101,9 +101,9 @@
             <div class="md:hidden flex items-center">
                 <button @click="open = !open" 
                         type="button" 
-                        class="p-2 rounded-xl text-white hover:bg-white/10 focus:outline-none transition-colors"
+                        class="p-1.5 rounded-lg text-white hover:bg-white/10 focus:outline-none transition-colors"
                         aria-label="Toggle menu">
-                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path x-show="!open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                         <path x-show="open" x-cloak stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                     </svg>
@@ -169,7 +169,7 @@
     <!-- ========================================================================= -->
     <!-- MAIN CONTENT AREA -->
     <!-- ========================================================================= -->
-    <main class="flex-grow {{ request()->routeIs('quotation.*') ? 'pt-24 sm:pt-28' : '' }}">
+    <main class="flex-grow {{ request()->routeIs('quotation.*') ? 'pt-14 sm:pt-16' : '' }}">
         @yield('content')
     </main>
 
@@ -177,22 +177,22 @@
     <!-- ========================================================================= -->
     <!-- FOOTER UTAMA -->
     <!-- ========================================================================= -->
-    <footer class="bg-aw-navy text-slate-300 pt-16 pb-12 border-t border-aw-sage/20 mt-auto">
+    <footer class="bg-aw-navy text-slate-300 pt-11 pb-8 border-t border-aw-sage/20 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-slate-800">
                 
                 <!-- KOLOM 1: PROFILE BRAND -->
-                <div class="space-y-4">
-                    <div class="flex items-center gap-3">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2.5">
                         <img src="{{ asset('images/logo.png') }}" 
                              alt="AW Tour Operator" 
-                             class="h-9 w-auto object-contain"
+                             class="h-7 w-auto object-contain"
                              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
 
-                        <div class="hidden w-10 h-7 rounded-full bg-gradient-to-r from-[#00a3e0] to-[#006286] flex items-center justify-center shadow-md border border-[#80ee11]/40">
-                            <span class="font-extrabold text-xs text-[#80ee11] italic">AW</span>
+                        <div class="hidden w-8 h-6 rounded-full bg-gradient-to-r from-[#00a3e0] to-[#006286] flex items-center justify-center shadow-md border border-[#80ee11]/40">
+                            <span class="font-extrabold text-[10px] text-[#80ee11] italic">AW</span>
                         </div>
-                        <span class="font-display font-bold text-xl text-white">{{ $siteSettings->company_name }}</span>
+                        <span class="font-display font-bold text-base text-white">{{ $siteSettings->company_name }}</span>
                     </div>
                     <p class="text-xs text-slate-400 leading-relaxed">{{ $siteSettings->profile_description }}</p>
                     <div class="pt-2 flex items-center gap-2 text-xs text-aw-gold font-semibold">
@@ -301,7 +301,7 @@
             </div>
 
             <!-- COPYRIGHT -->
-            <div class="pt-8 flex items-center justify-center text-center text-xs text-slate-500">
+            <div class="pt-6 flex items-center justify-center text-center text-[11px] text-slate-500">
                 <p>&copy; {{ date('Y') }} {{ $siteSettings->footer_text ?? 'AW Tour Operator Surabaya. All rights reserved.' }}</p>
             </div>
         </div>

@@ -5,33 +5,33 @@
 
 @section('content')
 {{-- HERO BANNER --}}
-<section class="relative z-10 min-h-[380px] sm:min-h-[420px] lg:min-h-[460px] flex flex-col justify-center items-center text-center border-b border-white/10 overflow-hidden bg-cover bg-center px-4 sm:px-6 lg:px-8 py-16 pt-28 sm:pt-32" style="background-image: url('{{ asset('images/laut-bg.png') }}');">
-    <div class="absolute inset-0 bg-slate-950/45 backdrop-blur-[1px] -z-10"></div>
-    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/20 to-transparent -z-10"></div>
-    <div class="max-w-7xl mx-auto w-full relative z-10 pt-10 sm:pt-12">
-        <div class="text-center max-w-3xl mx-auto">
-            <span class="inline-block px-4 py-1.5 rounded-full bg-slate-900/80 text-aw-gold text-xs font-semibold uppercase tracking-wider mb-4 border border-aw-gold/40 shadow-md">
+<section class="aw-subhero" style="background-image: url('{{ asset('images/laut-bg.png') }}');">
+    <div class="absolute inset-0 bg-slate-950/50 backdrop-blur-[1px] -z-10"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/25 to-transparent -z-10"></div>
+    <div class="max-w-7xl mx-auto w-full relative z-10">
+        <div class="text-center max-w-2xl mx-auto space-y-2.5">
+            <span class="inline-block px-3 py-0.5 rounded-full bg-slate-900/80 text-aw-gold text-[10px] font-semibold uppercase tracking-wider border border-aw-gold/40 shadow-sm">
                 Live Availability Tracker
             </span>
-            <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+            <h1 class="aw-page-title drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
                 Kalender Ketersediaan Tanggal Tour
             </h1>
-            <p class="text-gray-200 text-base sm:text-lg mb-6 leading-relaxed drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] font-medium">
-                Pantau ketersediaan slot tour rombongan B2B kampus, sekolah, dan perusahaan secara <span class="text-aw-gold font-semibold">real-time</span>. Pilih tanggal yang masih hijau untuk mengajukan Custom Tour!
+            <p class="aw-page-subtitle drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
+                Pantau ketersediaan slot tour rombongan B2B secara <span class="text-aw-gold font-semibold">real-time</span>. Klik tanggal yang tersedia untuk mengajukan Custom Tour.
             </p>
 
-            <div class="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-gray-200">
-                <div class="flex items-center gap-2 bg-slate-900/80 px-3 py-1.5 rounded-lg backdrop-blur-sm border border-white/10 shadow-sm">
-                    <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span><strong>Hijau:</strong> Slot Kunjungan/Tour Tersedia</span>
+            <div class="pt-1 flex flex-wrap items-center justify-center gap-2.5 text-[11px] text-slate-200 font-medium">
+                <div class="flex items-center gap-1.5 bg-slate-900/80 px-2.5 py-1 rounded-lg backdrop-blur-sm border border-white/10">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span><strong>Hijau:</strong> Tersedia</span>
                 </div>
-                <div class="flex items-center gap-2 bg-slate-900/80 px-3 py-1.5 rounded-lg backdrop-blur-sm border border-white/10 shadow-sm">
-                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-                    <span><strong>Merah:</strong> Fully Booked / Kuota Terisi</span>
+                <div class="flex items-center gap-1.5 bg-slate-900/80 px-2.5 py-1 rounded-lg backdrop-blur-sm border border-white/10">
+                    <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                    <span><strong>Merah:</strong> Fully Booked</span>
                 </div>
-                <div class="flex items-center gap-2 bg-slate-900/80 px-3 py-1.5 rounded-lg backdrop-blur-sm border border-white/10 shadow-sm">
-                    <span class="w-3 h-3 rounded-full bg-gray-400"></span>
-                    <span><strong>Abu-abu:</strong> Tanggal Terlampaui</span>
+                <div class="flex items-center gap-1.5 bg-slate-900/80 px-2.5 py-1 rounded-lg backdrop-blur-sm border border-white/10">
+                    <span class="w-2 h-2 rounded-full bg-gray-400"></span>
+                    <span><strong>Abu-abu:</strong> Terlampaui</span>
                 </div>
             </div>
         </div>
@@ -39,39 +39,39 @@
 </section>
 
 {{-- MAIN CALENDAR CONTENT --}}
-<section class="py-12 bg-aw-cream/40 min-h-screen" x-data="calendarApp()">
+<section class="py-3 sm:py-4 bg-gradient-to-b from-[#FAF7F2] via-[#F2ECE3] to-[#EAE2D6] min-h-[calc(100vh-130px)]" x-data="calendarApp()">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {{-- MONTH NAVIGATION & FILTERS HEADER --}}
-        <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6 mb-8">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="bg-white rounded-xl shadow-sm border border-stone-200/80 px-3 py-2 mb-2.5">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-2.5">
                 
                 {{-- Prev / Next Month Buttons --}}
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2">
                     <a href="{{ route('calendar.index', ['year' => $prevMonth['year'], 'month' => $prevMonth['month']]) }}" 
-                       class="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-gray-200 bg-white text-aw-navy hover:bg-aw-cream hover:border-aw-gold transition-all shadow-sm"
+                       class="inline-flex items-center justify-center w-7 h-7 rounded-lg border border-gray-200 bg-white text-aw-navy hover:bg-aw-cream hover:border-aw-gold transition-all"
                        title="Bulan Sebelumnya">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                         </svg>
                     </a>
 
-                    <h2 class="text-2xl font-serif font-bold text-aw-navy min-w-[200px] text-center">
+                    <h2 class="text-sm sm:text-base font-serif font-bold text-aw-navy min-w-[140px] text-center">
                         {{ $monthName }}
                     </h2>
 
                     <a href="{{ route('calendar.index', ['year' => $nextMonth['year'], 'month' => $nextMonth['month']]) }}" 
-                       class="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-gray-200 bg-white text-aw-navy hover:bg-aw-cream hover:border-aw-gold transition-all shadow-sm"
+                       class="inline-flex items-center justify-center w-7 h-7 rounded-lg border border-gray-200 bg-white text-aw-navy hover:bg-aw-cream hover:border-aw-gold transition-all"
                        title="Bulan Berikutnya">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                         </svg>
                     </a>
                 </div>
 
                 {{-- Month & Year Selector Dropdown --}}
-                <form method="GET" action="{{ route('calendar.index') }}" class="flex items-center gap-2">
-                    <select name="month" class="px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-aw-gold focus:outline-none text-gray-700">
+                <form method="GET" action="{{ route('calendar.index') }}" class="flex items-center gap-1.5">
+                    <select name="month" class="px-2.5 py-1 border border-gray-300 rounded-lg text-xs bg-white focus:ring-1 focus:ring-aw-gold focus:outline-none text-gray-700">
                         @php
                             $monthsIndo = [
                                 1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April',
@@ -86,44 +86,44 @@
                         @endforeach
                     </select>
 
-                    <select name="year" class="px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-aw-gold focus:outline-none text-gray-700">
+                    <select name="year" class="px-2.5 py-1 border border-gray-300 rounded-lg text-xs bg-white focus:ring-1 focus:ring-aw-gold focus:outline-none text-gray-700">
                         @for($y = date('Y'); $y <= date('Y') + 2; $y++)
                             <option value="{{ $y }}" {{ $y == $year ? 'selected' : '' }}>{{ $y }}</option>
                         @endfor
                     </select>
 
-                    <button type="submit" class="px-4 py-2 bg-aw-navy text-white text-sm font-semibold rounded-lg hover:bg-aw-forest transition-colors">
+                    <button type="submit" class="px-3 py-1 bg-aw-navy text-white text-xs font-semibold rounded-lg hover:bg-aw-forest transition-colors">
                         Lompat
                     </button>
                 </form>
 
                 {{-- Direct CTA --}}
-                <a href="{{ route('quotation.create') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-aw-gold text-white font-semibold text-sm hover:bg-amber-600 transition-all shadow-md">
+                <a href="{{ route('quotation.create') }}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-aw-gold text-white font-semibold text-xs hover:bg-amber-600 transition-all shadow-sm">
                     <span>⚡ Custom Quotation</span>
                 </a>
             </div>
         </div>
 
         {{-- CALENDAR GRID CONTAINER --}}
-        <div class="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden mb-12">
+        <div class="bg-white rounded-xl shadow-md border border-stone-200/80 overflow-hidden mb-6">
             
             {{-- Header Day Names (Senin - Minggu) --}}
-            <div class="grid grid-cols-7 bg-aw-navy text-white text-center font-semibold text-sm py-3.5 divide-x divide-white/10">
-                <div>Senin</div>
-                <div>Selasa</div>
-                <div>Rabu</div>
-                <div>Kamis</div>
-                <div>Jumat</div>
-                <div class="text-aw-gold">Sabtu</div>
-                <div class="text-rose-300">Minggu</div>
+            <div class="grid grid-cols-7 bg-aw-navy text-white text-center font-semibold text-[11px] sm:text-xs py-1.5 divide-x divide-white/10">
+                <div><span class="hidden sm:inline">Senin</span><span class="sm:hidden">Sen</span></div>
+                <div><span class="hidden sm:inline">Selasa</span><span class="sm:hidden">Sel</span></div>
+                <div><span class="hidden sm:inline">Rabu</span><span class="sm:hidden">Rab</span></div>
+                <div><span class="hidden sm:inline">Kamis</span><span class="sm:hidden">Kam</span></div>
+                <div><span class="hidden sm:inline">Jumat</span><span class="sm:hidden">Jum</span></div>
+                <div class="text-aw-gold"><span class="hidden sm:inline">Sabtu</span><span class="sm:hidden">Sab</span></div>
+                <div class="text-rose-300"><span class="hidden sm:inline">Minggu</span><span class="sm:hidden">Min</span></div>
             </div>
 
             {{-- Grid Cells --}}
-            <div class="grid grid-cols-7 border-t border-gray-200 divide-x divide-y divide-gray-100 text-sm">
+            <div class="grid grid-cols-7 border-t border-gray-200 divide-x divide-y divide-gray-100 text-xs">
                 
                 {{-- Blank Offset Cells before the 1st of month --}}
                 @for ($offset = 1; $offset < $startOfWeek; $offset++)
-                    <div class="min-h-[100px] sm:min-h-[120px] bg-gray-50/60 p-2 opacity-40"></div>
+                    <div class="min-h-[54px] sm:min-h-[58px] lg:min-h-[60px] bg-gray-50/60 p-1 sm:p-1.5 opacity-40"></div>
                 @endfor
 
                 {{-- Days of the Current Month --}}
@@ -139,61 +139,49 @@
                         $isToday = $fullDateStr === $todayStr;
                     @endphp
 
-                    <div class="min-h-[100px] sm:min-h-[125px] p-2 transition-all relative flex flex-col justify-between group
-                        {{ $isPast ? 'bg-gray-100/70 text-gray-400' : ($isBooked ? 'bg-rose-50/80 border-rose-200 hover:bg-rose-100/90' : 'bg-emerald-50/40 hover:bg-emerald-100/60 cursor-pointer') }}
+                    <div class="min-h-[54px] sm:min-h-[58px] lg:min-h-[60px] p-1 sm:p-1.5 transition-all relative flex flex-col justify-between group
+                        {{ $isPast ? 'bg-gray-100/70 text-gray-400' : ($isBooked ? 'bg-rose-50/80 border-rose-200 hover:bg-rose-100/90 cursor-pointer' : 'bg-emerald-50/40 hover:bg-emerald-100/60 cursor-pointer') }}
                         {{ $isToday ? 'ring-2 ring-aw-gold ring-inset font-bold' : '' }}"
                          @if(!$isPast)
                              @click="openModal('{{ $fullDateStr }}', {{ $isBooked ? 'true' : 'false' }}, '{{ $isBooked ? addslashes($bookedData['label']) : '' }}')"
                          @endif
                     >
                         {{-- Top Header of Cell --}}
-                        <div class="flex items-center justify-between w-full">
-                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-semibold
+                        <div class="flex items-center justify-between w-full gap-1">
+                            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-[11px] font-semibold
                                 {{ $isToday ? 'bg-aw-gold text-white shadow-sm' : ($isPast ? 'text-gray-400' : 'text-gray-800') }}">
                                 {{ $day }}
                             </span>
 
                             @if($isToday)
-                                <span class="text-[10px] bg-aw-navy text-white px-1.5 py-0.5 rounded uppercase tracking-wider font-semibold">Hari Ini</span>
+                                <span class="hidden sm:inline-block text-[9px] bg-aw-navy text-white px-1 py-0.5 rounded uppercase tracking-wide font-semibold leading-none">Hari Ini</span>
                             @endif
                         </div>
 
                         {{-- Status Badge inside Cell --}}
-                        <div class="mt-2">
+                        <div class="mt-0.5">
                             @if($isPast)
-                                <span class="inline-block text-[11px] px-2 py-0.5 rounded bg-gray-200 text-gray-500 font-medium">
+                                <span class="inline-block text-[10px] px-1.5 py-0.5 rounded bg-gray-200 text-gray-500 font-medium leading-none">
                                     Lewat
                                 </span>
                             @elseif($isBooked)
-                                <div class="bg-rose-600 text-white p-1.5 rounded-lg shadow-sm">
-                                    <div class="flex items-center gap-1 font-bold text-[11px] uppercase tracking-wide">
-                                        <svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                                        </svg>
-                                        <span>Terisi</span>
+                                <div class="bg-rose-600 text-white px-1.5 py-0.5 rounded shadow-sm" title="{{ $bookedData['label'] ?? 'Fully Booked' }}">
+                                    <div class="flex items-center gap-1 font-bold text-[10px] leading-tight">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-white shrink-0"></span>
+                                        <span class="truncate">{{ $bookedData['label'] ?? 'Terisi' }}</span>
                                     </div>
-                                    <p class="text-[10px] opacity-90 truncate leading-tight mt-0.5 font-normal">
-                                        {{ $bookedData['label'] ?? 'Fully Booked' }}
-                                    </p>
                                 </div>
                             @else
-                                <div class="bg-emerald-100 text-emerald-800 border border-emerald-300/60 p-1.5 rounded-lg group-hover:bg-emerald-200 transition-all">
-                                    <div class="flex items-center justify-between text-[11px] font-semibold">
-                                        <span class="text-emerald-700">Tersedia</span>
-                                        <svg class="w-3.5 h-3.5 text-emerald-600 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                                <div class="bg-emerald-100 text-emerald-800 border border-emerald-300/60 px-1.5 py-0.5 rounded group-hover:bg-emerald-200 transition-all">
+                                    <div class="flex items-center justify-between text-[10px] font-semibold leading-tight">
+                                        <span class="text-emerald-700 truncate">Tersedia</span>
+                                        <svg class="w-3 h-3 text-emerald-600 opacity-0 group-hover:opacity-100 transition-opacity shrink-0 hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                                         </svg>
                                     </div>
                                 </div>
                             @endif
                         </div>
-
-                        {{-- Hover Action Hint for Available Date --}}
-                        @if(!$isPast && !$isBooked)
-                            <div class="text-[10px] text-emerald-700 font-semibold text-right mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                                Klik untuk Detail →
-                            </div>
-                        @endif
                     </div>
                 @endfor
 
@@ -205,56 +193,56 @@
                 @endphp
 
                 @for ($trail = 1; $trail <= $trailingCells; $trail++)
-                    <div class="min-h-[100px] sm:min-h-[120px] bg-gray-50/60 p-2 opacity-40"></div>
+                    <div class="min-h-[54px] sm:min-h-[58px] lg:min-h-[60px] bg-gray-50/60 p-1 sm:p-1.5 opacity-40"></div>
                 @endfor
 
             </div>
         </div>
 
         {{-- INFORMATIONAL BANNER & B2B NOTES --}}
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-md flex items-start gap-4">
-                <div class="w-12 h-12 rounded-xl bg-aw-navy/10 text-aw-navy flex items-center justify-center shrink-0">
-                    <svg class="w-6 h-6 text-aw-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div class="bg-white p-4 rounded-xl border border-stone-200/80 shadow-sm flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-aw-navy/10 text-aw-navy flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4 text-aw-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0h4m-4 0V11m0 4h4" />
                     </svg>
                 </div>
                 <div>
-                    <h3 class="font-serif font-bold text-aw-navy text-lg mb-1">Prioritas Rombongan B2B</h3>
-                    <p class="text-xs text-gray-600 leading-relaxed">
-                        Sistem kami dirancang khusus untuk menangani rombongan besar instansi, studi ekskursi kampus, & corporate outing.
+                    <h3 class="font-serif font-bold text-aw-navy text-sm mb-0.5">Prioritas Rombongan B2B</h3>
+                    <p class="text-[11px] text-gray-600 leading-relaxed">
+                        Sistem kami dirancang khusus untuk menangani rombongan besar instansi, studi ekskursi kampus, &amp; corporate outing.
                     </p>
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-md flex items-start gap-4">
-                <div class="w-12 h-12 rounded-xl bg-aw-gold/10 text-aw-gold flex items-center justify-center shrink-0">
-                    <svg class="w-6 h-6 text-aw-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="bg-white p-4 rounded-xl border border-stone-200/80 shadow-sm flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-aw-gold/10 text-aw-gold flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4 text-aw-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                     </svg>
                 </div>
                 <div>
-                    <h3 class="font-serif font-bold text-aw-navy text-lg mb-1">Hold Tanggal Sementara</h3>
-                    <p class="text-xs text-gray-600 leading-relaxed">
+                    <h3 class="font-serif font-bold text-aw-navy text-sm mb-0.5">Hold Tanggal Sementara</h3>
+                    <p class="text-[11px] text-gray-600 leading-relaxed">
                         Anda dapat melakukan provisional booking (hold tanggal) selama 3 hari kerja sebelum konfirmasi DP resmi.
                     </p>
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-md flex items-start gap-4">
-                <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                    <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="bg-white p-4 rounded-xl border border-stone-200/80 shadow-sm flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                     </svg>
                 </div>
                 <div>
-                    <h3 class="font-serif font-bold text-aw-navy text-lg mb-1">Butuh Respon Cepat?</h3>
-                    <p class="text-xs text-gray-600 leading-relaxed mb-2">
+                    <h3 class="font-serif font-bold text-aw-navy text-sm mb-0.5">Butuh Respon Cepat?</h3>
+                    <p class="text-[11px] text-gray-600 leading-relaxed mb-1">
                         Tim Admin kami bersiaga membantu jadwal padat rombongan Anda.
                     </p>
                     <a href="{{ $siteSettings->whatsapp_url }}?text={{ urlencode('Halo Admin AW Tour, saya ingin tanya ketersediaan jadwal tour') }}"
                        target="_blank" 
-                       class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-800">
+                       class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 hover:text-emerald-800">
                         <span>Hubungi WhatsApp Admin</span> →
                     </a>
                 </div>
@@ -277,22 +265,22 @@
         
         <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-gray-100">
             {{-- Modal Header --}}
-            <div class="p-6 text-white" :class="modalData.isBooked ? 'bg-rose-700' : 'bg-aw-navy'">
-                <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider"
+            <div class="p-5 text-white" :class="modalData.isBooked ? 'bg-rose-700' : 'bg-aw-navy'">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider"
                           :class="modalData.isBooked ? 'bg-white/20 text-white' : 'bg-emerald-500/30 text-emerald-300 border border-emerald-400/40'">
                         <span x-text="modalData.isBooked ? '🔴 Fully Booked' : '🟢 Tanggal Tersedia'"></span>
                     </span>
 
                     <button @click="showModal = false" class="text-white/80 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                         </svg>
                     </button>
                 </div>
 
-                <h3 class="font-serif text-2xl font-bold text-white" x-text="formatDateIndo(modalData.date)"></h3>
-                <p class="text-xs text-white/80 mt-1">Status ketersediaan armada & pemandu tour AW Tour Operator</p>
+                <h3 class="font-serif text-lg sm:text-xl font-bold text-white" x-text="formatDateIndo(modalData.date)"></h3>
+                <p class="text-[11px] text-white/80 mt-0.5">Status ketersediaan armada &amp; pemandu tour AW Tour Operator</p>
             </div>
 
             {{-- Modal Body --}}

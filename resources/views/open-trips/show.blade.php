@@ -18,11 +18,11 @@
 </div>
 
 {{-- BREADCRUMB & HEADER --}}
-<div class="bg-aw-navy text-white pt-10 sm:pt-14 pb-14 border-b border-white/10">
+<div class="bg-aw-navy text-white pt-6 sm:pt-8 pb-8 border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {{-- Breadcrumb --}}
-        <nav class="flex text-xs text-slate-300 mb-6" aria-label="Breadcrumb">
-            <ol class="inline-flex items-center space-x-1 md:space-x-3">
+        <nav class="flex text-[11px] text-slate-300 mb-4" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-1 md:space-x-2">
                 <li class="inline-flex items-center">
                     <a href="{{ route('home') }}" class="hover:text-aw-gold transition-colors">Beranda</a>
                 </li>
@@ -42,28 +42,28 @@
         </nav>
 
         {{-- Header Title --}}
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div class="space-y-2 max-w-3xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5 max-w-3xl">
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="bg-aw-gold text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1">
+                    <span class="bg-aw-gold text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1">
                         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                         {{ $openTrip->destination->location }}
                     </span>
-                    <span class="bg-white/10 text-slate-200 text-[11px] font-bold px-3 py-1 rounded-full border border-white/20">
+                    <span class="bg-white/10 text-slate-200 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-white/20">
                         {{ $openTrip->duration }}
                     </span>
                     @if($openTrip->available_slots <= 3 && $openTrip->available_slots > 0)
-                        <span class="bg-rose-600 text-white text-[11px] font-bold px-3 py-1 rounded-full animate-pulse">
+                        <span class="bg-rose-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full animate-pulse">
                             🔥 Sisa {{ $openTrip->available_slots }} Slot Lagi!
                         </span>
                     @endif
                 </div>
 
-                <h1 class="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight">
+                <h1 class="font-serif text-xl sm:text-2xl font-bold text-white leading-tight">
                     {{ $openTrip->title }}
                 </h1>
-                <p class="text-slate-300 text-sm flex items-center gap-2">
-                    <svg class="w-4 h-4 text-aw-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <p class="text-slate-300 text-xs flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-aw-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                     </svg>
                     <span>Jadwal Keberangkatan: <strong>{{ $openTrip->departure_date->format('d M Y') }}</strong> s/d <strong>{{ $openTrip->return_date->format('d M Y') }}</strong></span>
@@ -71,9 +71,9 @@
             </div>
 
             {{-- Price Highlight Header --}}
-            <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/20 text-right shrink-0">
-                <span class="text-xs text-slate-300 block">Biaya Investasi / Pax</span>
-                <span class="font-serif text-2xl sm:text-3xl font-bold text-aw-gold">
+            <div class="bg-white/10 backdrop-blur-md px-4 py-3 rounded-xl border border-white/20 text-right shrink-0">
+                <span class="text-[11px] text-slate-300 block">Biaya Investasi / Pax</span>
+                <span class="font-serif text-lg sm:text-xl font-bold text-aw-gold">
                     Rp {{ number_format($openTrip->price_per_person, 0, ',', '.') }}
                 </span>
             </div>
@@ -82,23 +82,23 @@
 </div>
 
 {{-- MAIN CONTENT & STICKY BOOKING SIDEBAR --}}
-<section class="py-12 bg-aw-cream/40 min-h-screen">
+<section class="py-8 bg-gradient-to-b from-[#FAF7F2] via-[#F2ECE3] to-[#EAE2D6] min-h-screen">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             
             {{-- LEFT COLUMN: CONTENT & ITINERARY --}}
-            <div class="lg:col-span-2 space-y-8">
+            <div class="lg:col-span-2 space-y-6">
                 
                 {{-- Banner Image --}}
-                <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-100 relative">
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-100 relative">
                     <img src="{{ $openTrip->destination->cover_image ?? 'https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=1200&q=80' }}" 
                          alt="{{ $openTrip->title }}" 
-                         class="w-full h-80 sm:h-96 object-cover">
+                         class="w-full h-64 sm:h-72 object-cover">
                 </div>
 
                 {{-- Highlight Description --}}
-                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-100 space-y-4">
-                    <h2 class="font-serif text-xl font-bold text-aw-navy">Highlight & Ringkasan Trip</h2>
+                <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-100 space-y-3">
+                    <h2 class="font-serif text-base sm:text-lg font-bold text-aw-navy">Highlight &amp; Ringkasan Trip</h2>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line">
                         {{ $openTrip->highlight ?? $openTrip->destination->description }}
                     </p>
@@ -225,7 +225,7 @@
 
             {{-- RIGHT COLUMN: STICKY BOOKING CARD --}}
             <div class="lg:col-span-1">
-                <div class="sticky top-24 bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-100 space-y-6"
+                <div class="sticky top-20 bg-white rounded-2xl p-5 shadow-xl border border-slate-100 space-y-4"
                      x-data="{ 
                          pax: 1, 
                          name: '', 

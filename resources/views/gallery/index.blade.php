@@ -8,62 +8,62 @@
 {{-- ========================================================================= --}}
 {{-- 1. CINEMATIC HERO HEADER SECTION --}}
 {{-- ========================================================================= --}}
-<section class="relative z-10 min-h-[380px] sm:min-h-[420px] lg:min-h-[460px] flex flex-col justify-center items-center overflow-hidden bg-cover bg-center px-4 sm:px-6 lg:px-8 py-16" style="background-image: url('{{ asset('images/laut-bg.png') }}');">
+<section class="relative z-10 min-h-[230px] sm:min-h-[260px] flex flex-col justify-center items-center overflow-hidden bg-cover bg-center px-4 sm:px-6 lg:px-8 pt-16 pb-8" style="background-image: url('{{ asset('images/laut-bg.png') }}');">
     <div class="absolute inset-0 bg-slate-950/75 backdrop-blur-[2px] -z-10"></div>
     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent -z-10"></div>
 
-    <div class="max-w-7xl mx-auto w-full pt-10 sm:pt-12">
-        <nav class="flex items-center gap-2 text-xs font-semibold text-slate-300 mb-6 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+    <div class="max-w-7xl mx-auto w-full pt-2">
+        <nav class="flex items-center gap-2 text-[11px] font-semibold text-slate-300 mb-3 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
             <a href="{{ route('home') }}" class="hover:text-aw-gold transition-colors">Beranda</a>
             <span>/</span>
             <span class="text-teal-300">Dokumentasi &amp; Galeri Rombongan</span>
         </nav>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-8 space-y-5">
-                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-teal-400/40 text-teal-300 text-xs font-bold uppercase tracking-wider backdrop-blur-md shadow-md">
-                    <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-8 space-y-3">
+                <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-slate-900/80 border border-teal-400/40 text-teal-300 text-[10px] font-bold uppercase tracking-wider backdrop-blur-md">
+                    <span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span>
                     <span>Portofolio &amp; Dokumentasi Perjalanan Nyata</span>
                 </div>
 
-                <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+                <h1 class="font-display font-extrabold text-xl sm:text-2xl lg:text-[1.85rem] tracking-tight text-white leading-snug drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
                     Setiap Rombongan Memiliki <br class="hidden sm:inline">
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-aw-gold to-amber-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-aw-gold to-amber-200">
                         Kenangan &amp; Cerita Terbaik
                     </span>
                 </h1>
 
-                <p class="text-slate-200 text-sm sm:text-base max-w-2xl leading-relaxed drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] font-medium">
+                <p class="text-slate-200 text-xs sm:text-sm max-w-2xl leading-relaxed drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] font-medium">
                     Lihat koleksi foto dan video asli perjalanan rombongan korporat, instansi BUMN, kampus terkemuka (UNAIR, ITS, UNESA), dan komunitas keluarga yang telah menjelajahi berbagai destinasi bersama AW Tour Operator Surabaya.
                 </p>
 
-                <div class="pt-2 flex flex-wrap items-center gap-4 text-xs font-bold text-slate-200">
-                    <div class="flex items-center gap-2 bg-slate-900/80 border border-white/10 px-3.5 py-2 rounded-xl backdrop-blur-md shadow-sm">
-                        <span class="text-aw-gold font-display text-base">50+</span>
+                <div class="pt-1 flex flex-wrap items-center gap-2.5 text-[11px] font-bold text-slate-200">
+                    <div class="flex items-center gap-1.5 bg-slate-900/80 border border-white/10 px-3 py-1.5 rounded-xl backdrop-blur-md">
+                        <span class="text-aw-gold font-display text-sm">50+</span>
                         <span class="text-slate-200">Rombongan Sukses</span>
                     </div>
-                    <div class="flex items-center gap-2 bg-slate-900/80 border border-white/10 px-3.5 py-2 rounded-xl backdrop-blur-md shadow-sm">
-                        <span class="text-teal-300 font-display text-base">{{ number_format($totalPax, 0, ',', '.') }}+</span>
+                    <div class="flex items-center gap-1.5 bg-slate-900/80 border border-white/10 px-3 py-1.5 rounded-xl backdrop-blur-md">
+                        <span class="text-teal-300 font-display text-sm">{{ number_format($totalPax, 0, ',', '.') }}+</span>
                         <span class="text-slate-200">Peserta Terlayani</span>
                     </div>
-                    <div class="flex items-center gap-2 bg-slate-900/80 border border-white/10 px-3.5 py-2 rounded-xl backdrop-blur-md shadow-sm">
-                        <span class="text-emerald-400 font-display text-base">100%</span>
+                    <div class="flex items-center gap-1.5 bg-slate-900/80 border border-white/10 px-3 py-1.5 rounded-xl backdrop-blur-md">
+                        <span class="text-emerald-400 font-display text-sm">100%</span>
                         <span class="text-slate-200">Dokumentasi Nyata</span>
                     </div>
                 </div>
             </div>
 
             <div class="lg:col-span-4">
-                <div class="rounded-3xl bg-slate-900/80 border border-white/15 p-6 backdrop-blur-xl shadow-2xl space-y-4 text-center lg:text-left">
-                    <div class="w-12 h-12 rounded-2xl bg-aw-gold/20 text-aw-gold flex items-center justify-center mx-auto lg:mx-0 shadow-inner">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
+                <div class="rounded-2xl bg-slate-900/80 border border-white/15 p-4 sm:p-5 backdrop-blur-xl shadow-2xl space-y-3 text-center lg:text-left">
+                    <div class="w-10 h-10 rounded-xl bg-aw-gold/20 text-aw-gold flex items-center justify-center mx-auto lg:mx-0 shadow-inner">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
                     </div>
                     <div>
-                        <h2 class="text-white font-bold text-base">Rencanakan Rombongan Anda</h2>
-                        <p class="text-xs text-slate-300 mt-1">Dapatkan estimasi biaya transparan dan armada terbaik sesuai kebutuhan grup Anda.</p>
+                        <h2 class="text-white font-bold text-sm">Rencanakan Rombongan Anda</h2>
+                        <p class="text-[11px] text-slate-300 mt-0.5">Dapatkan estimasi biaya transparan dan armada terbaik sesuai kebutuhan grup Anda.</p>
                     </div>
                     <a href="{{ route('quotation.create') }}" 
-                       class="block w-full py-3 px-4 rounded-xl bg-gradient-to-r from-aw-gold to-amber-500 text-slate-950 font-bold text-xs uppercase tracking-wider text-center hover:brightness-110 shadow-lg shadow-aw-gold/20 transition-all">
+                       class="block w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-aw-gold to-amber-500 text-slate-950 font-bold text-[11px] uppercase tracking-wider text-center hover:brightness-110 shadow-md transition-all">
                         Hitung Biaya Rombongan (Quotation) →
                     </a>
                 </div>
@@ -75,24 +75,24 @@
 {{-- ========================================================================= --}}
 {{-- 2. GALLERY INTERACTIVE SHOWCASE SECTION (ALPINE CONTROLLER) --}}
 {{-- ========================================================================= --}}
-<section class="py-12 sm:py-16 bg-[#0a1128] text-slate-100 min-h-screen relative" 
+<section class="py-8 sm:py-10 bg-[#0a1128] text-slate-100 min-h-screen relative" 
          x-data="galleryViewer()"
          @keydown.escape.window="closeModal()"
          @keydown.arrow-right.window="if(modalOpen) nextMedia()"
          @keydown.arrow-left.window="if(modalOpen) prevMedia()">
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
 
         {{-- FILTER BAR DESTINASI --}}
-        <div class="flex flex-col md:flex-row items-center justify-between gap-4 border-b border-white/10 pb-6">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-3 border-b border-white/10 pb-4">
             <div>
-                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
                     <span>Arsip Album Rombongan</span>
-                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30">
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30">
                         {{ $documentations->total() }} Album
                     </span>
                 </h3>
-                <p class="text-xs text-slate-400">Pilih kotak album di bawah untuk melihat seluruh foto dan video dari rombongan tersebut.</p>
+                <p class="text-[11px] text-slate-400">Pilih kotak album di bawah untuk melihat seluruh foto dan video dari rombongan tersebut.</p>
             </div>
 
             {{-- Filter Pills --}}

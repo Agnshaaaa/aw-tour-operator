@@ -14,10 +14,10 @@
         background-color: rgba(2, 6, 23, 0.65) !important;
         background-image: none !important; /* reset Tailwind Forms bg */
         border: 1px solid rgba(255, 255, 255, 0.20) !important;
-        border-radius: 0.75rem !important;
+        border-radius: 0.625rem !important;
         color: #ffffff !important;
-        font-size: 0.875rem !important;
-        padding: 0.625rem 0.875rem !important;
+        font-size: 0.8125rem !important;
+        padding: 0.5rem 0.75rem !important;
         transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
         outline: none !important;
         box-shadow: none !important;
@@ -69,12 +69,12 @@
     /* ─── Transport / Hotel radio card ─────────────────────────────── */
     .aw-radio-card {
         border: 1px solid rgba(255, 255, 255, 0.15);
-        border-radius: 1rem;
-        padding: 1rem;
+        border-radius: 0.75rem;
+        padding: 0.75rem;
         cursor: pointer;
         display: flex;
         align-items: flex-start;
-        gap: 0.75rem;
+        gap: 0.65rem;
         background: rgba(2, 6, 23, 0.50);
         color: #e2e8f0;
         transition: all 0.2s;
@@ -88,8 +88,8 @@
     .aw-sub-card {
         background: rgba(15, 23, 42, 0.55);
         border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 1.25rem;
-        padding: 1.25rem;
+        border-radius: 1rem;
+        padding: 1rem;
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
     }
@@ -97,12 +97,12 @@
     /* ─── High-contrast form label ──────────────────────────────────── */
     .aw-label {
         display: block;
-        font-size: 0.70rem;
+        font-size: 0.6875rem;
         font-weight: 700;
-        letter-spacing: 0.07em;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
         color: #f1f5f9 !important; /* slate-100, always white */
-        margin-bottom: 0.4rem;
+        margin-bottom: 0.3rem;
     }
 
     /* ─── Section title / sub-header ───────────────────────────────── */
@@ -188,14 +188,14 @@
 </div>
 
 <!-- Main Container Paling Luar -->
-<div class="relative w-full min-h-screen pt-20 md:pt-24 pb-20 z-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+<div class="relative w-full min-h-screen pt-4 pb-12 z-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
 
         <!-- Kotakan Judul (Custom Group Quotation Builder) -->
-        <div class="w-full rounded-3xl py-7 px-6 sm:px-10 text-center no-print" 
+        <div class="w-full rounded-2xl py-4 px-5 sm:px-6 text-center no-print" 
              style="background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 20px 40px -15px rgba(0,0,0,0.5);">
-            <h1 class="text-2xl sm:text-3xl md:text-[2.1rem] font-extrabold text-white mb-2 tracking-tight">Custom Group Quotation Builder</h1>
-            <p class="text-slate-300 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed font-normal">
+            <h1 class="text-lg sm:text-xl font-extrabold text-white mb-1 tracking-tight">Custom Group Quotation Builder</h1>
+            <p class="text-slate-300 text-xs max-w-2xl mx-auto leading-relaxed font-normal">
                 Rancang perjalanan rombongan Anda hanya dalam 4 langkah mudah. Dapatkan estimasi penawaran harga resmi 
                 <span class="text-amber-400 font-semibold underline decoration-amber-400/60 underline-offset-2">(Quotation Ticket)</span> 
                 dan terhubung langsung ke WhatsApp Admin.
@@ -537,8 +537,8 @@
             </div>
 
             <!-- STEP PROGRESS BAR -->
-                <div class="px-6 py-4 text-white border-b no-print bg-slate-950/80 border-white/10">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between text-xs font-semibold mb-3 gap-2">
+                <div class="px-5 py-3 text-white border-b no-print bg-slate-950/80 border-white/10">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between text-[11px] font-semibold mb-2 gap-1.5">
                     <div class="flex items-center gap-3">
                         <span :class="step === 1 ? 'text-emerald-300' : 'text-aw-gold'" class="uppercase tracking-wider">
                             Langkah <span x-text="step"></span> dari <span x-text="totalSteps"></span>
@@ -568,23 +568,23 @@
                 </div>
 
                 <!-- Progress Track -->
-                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
                     <div class="h-full transition-all duration-500"
                         :class="step === 1 ? 'bg-gradient-to-r from-emerald-400 to-green-300 shadow-[0_0_12px_rgba(52,211,153,0.8)]' : 'bg-gradient-to-r from-aw-gold to-aw-mint'"
                          :style="'width: ' + (step / totalSteps * 100) + '%'"></div>
                 </div>
 
                 <!-- Step Tabs Header -->
-                <div class="grid grid-cols-4 gap-2 text-center text-[11px] pt-4 text-slate-400">
-                    <div :class="step >= 1 ? (step === 1 ? 'text-emerald-300 font-bold' : 'text-aw-gold font-bold') : ''">1. Acara & Destinasi</div>
+                <div class="grid grid-cols-4 gap-2 text-center text-[10.5px] pt-2.5 text-slate-400">
+                    <div :class="step >= 1 ? (step === 1 ? 'text-emerald-300 font-bold' : 'text-aw-gold font-bold') : ''">1. Acara &amp; Destinasi</div>
                     <div :class="step >= 2 ? (step === 1 ? 'text-emerald-300 font-bold' : 'text-aw-gold font-bold') : ''">2. Data Instansi</div>
-                    <div :class="step >= 3 ? (step === 1 ? 'text-emerald-300 font-bold' : 'text-aw-gold font-bold') : ''">3. Logistik & Jadwal</div>
-                    <div :class="step >= 4 ? (step === 1 ? 'text-emerald-300 font-bold' : 'text-aw-gold font-bold') : ''">4. Review & Kirim</div>
+                    <div :class="step >= 3 ? (step === 1 ? 'text-emerald-300 font-bold' : 'text-aw-gold font-bold') : ''">3. Logistik &amp; Jadwal</div>
+                    <div :class="step >= 4 ? (step === 1 ? 'text-emerald-300 font-bold' : 'text-aw-gold font-bold') : ''">4. Review &amp; Kirim</div>
                 </div>
             </div>
 
             <!-- FORM START -->
-            <form action="{{ route('quotation.store') }}" method="POST" id="quotation-form" class="p-6 sm:p-10" @input="saveDraft()" @change="saveDraft()">
+            <form action="{{ route('quotation.store') }}" method="POST" id="quotation-form" class="p-5 sm:p-7" @input="saveDraft()" @change="saveDraft()">
                 @csrf
 
                 @if($errors->any())
@@ -629,9 +629,9 @@
                 <!-- ========================================================================= -->
                 <!-- STEP 1: PILIHAN ACARA & DESTINASI WISATA -->
                 <!-- ========================================================================= -->
-                <div x-show="step === 1" x-transition:enter="transition ease-out duration-300 transform opacity-0 translate-x-4" x-transition:enter-end="opacity-100 translate-x-0" class="space-y-8 text-slate-100">
+                <div x-show="step === 1" x-transition:enter="transition ease-out duration-300 transform opacity-0 translate-x-4" x-transition:enter-end="opacity-100 translate-x-0" class="space-y-5 text-slate-100">
                     <div>
-                        <h2 class="font-display font-bold text-xl text-white mb-1">Pilih Jenis Acara & Destinasi</h2>
+                        <h2 class="font-display font-bold text-base sm:text-lg text-white mb-0.5">Pilih Jenis Acara &amp; Destinasi</h2>
                         <p class="text-xs text-slate-300">Tentukan kategori acara rombongan Anda dan lokasi destinasi tujuan.</p>
                     </div>
 
@@ -823,10 +823,10 @@
                     </div>
 
                     <!-- Step 1 Button -->
-                    <div class="pt-6 flex justify-end">
+                    <div class="pt-3 flex justify-end">
                         <button type="button" 
                                 @click="validateStep1()"
-                                class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-bold px-7 py-3 rounded-xl text-sm shadow-lg shadow-orange-950/40 hover:shadow-[0_0_24px_rgba(249,115,22,0.45)] hover:scale-[1.02] transition-all duration-200 flex items-center gap-2">
+                                class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg shadow-orange-950/40 hover:scale-[1.02] transition-all duration-200 flex items-center gap-2">
                             <span>Lanjut: Data Instansi</span> &rarr;
                         </button>
                     </div>
@@ -836,9 +836,9 @@
                 <!-- ========================================================================= -->
                 <!-- STEP 2: IDENTITAS KLIEN & INSTANSI -->
                 <!-- ========================================================================= -->
-                <div x-show="step === 2" x-cloak x-transition:enter="transition ease-out duration-300 transform opacity-0 translate-x-4" class="space-y-6">
+                <div x-show="step === 2" x-cloak x-transition:enter="transition ease-out duration-300 transform opacity-0 translate-x-4" class="space-y-5">
                     <div>
-                        <h2 class="font-display font-bold text-xl text-white mb-1">Identitas Klien &amp; Instansi</h2>
+                        <h2 class="font-display font-bold text-base sm:text-lg text-white mb-0.5">Identitas Klien &amp; Instansi</h2>
                         <p class="text-xs text-slate-300">Masukkan nama penanggung jawab dan nomor WhatsApp untuk penerimaan PDF Quotation.</p>
                     </div>
 
@@ -886,11 +886,11 @@
                     </div>
 
                     <!-- Step 2 Buttons -->
-                    <div class="pt-4 flex justify-between items-center">
-                        <button type="button" @click="step = 1" class="bg-white/10 hover:bg-white/15 text-slate-200 border border-white/15 font-semibold px-5 py-3 rounded-xl text-sm transition-all">
+                    <div class="pt-2 flex justify-between items-center">
+                        <button type="button" @click="step = 1" class="bg-white/10 hover:bg-white/15 text-slate-200 border border-white/15 font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all">
                             &larr; Kembali
                         </button>
-                        <button type="button" @click="validateStep2()" class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-bold px-7 py-3 rounded-xl text-sm shadow-lg shadow-orange-950/40 hover:scale-[1.02] transition-all">
+                        <button type="button" @click="validateStep2()" class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg shadow-orange-950/40 hover:scale-[1.02] transition-all">
                             Lanjut: Logistik &amp; Jadwal &rarr;
                         </button>
                     </div>
@@ -900,9 +900,9 @@
                 <!-- ========================================================================= -->
                 <!-- STEP 3: TANGGAL, PESERTA & TRANSPORTASI -->
                 <!-- ========================================================================= -->
-                <div x-show="step === 3" x-cloak x-transition:enter="transition ease-out duration-300 transform opacity-0 translate-x-4" class="space-y-6">
+                <div x-show="step === 3" x-cloak x-transition:enter="transition ease-out duration-300 transform opacity-0 translate-x-4" class="space-y-5">
                     <div>
-                        <h2 class="font-display font-bold text-xl text-white mb-1">Tanggal, Peserta &amp; Transportasi</h2>
+                        <h2 class="font-display font-bold text-base sm:text-lg text-white mb-0.5">Tanggal, Peserta &amp; Transportasi</h2>
                         <p class="text-xs text-slate-300">Tentukan jadwal perjalanan, jumlah peserta, titik keberangkatan, dan kebutuhan transportasi rombongan.</p>
                     </div>
 
@@ -1288,11 +1288,11 @@
                     </div>
 
                     <!-- Step 3 Buttons -->
-                    <div class="pt-4 flex justify-between items-center">
-                        <button type="button" @click="step = 2" class="bg-white/10 hover:bg-white/15 text-slate-200 border border-white/15 font-semibold px-5 py-3 rounded-xl text-sm transition-all">
+                    <div class="pt-2 flex justify-between items-center">
+                        <button type="button" @click="step = 2" class="bg-white/10 hover:bg-white/15 text-slate-200 border border-white/15 font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all">
                             &larr; Kembali
                         </button>
-                        <button type="button" @click="validateStep3()" class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-bold px-7 py-3 rounded-xl text-sm shadow-lg shadow-orange-950/40 hover:scale-[1.02] transition-all">
+                        <button type="button" @click="validateStep3()" class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg shadow-orange-950/40 hover:scale-[1.02] transition-all">
                             Lanjut: Review &amp; Kirim &rarr;
                         </button>
                     </div>
@@ -1302,11 +1302,11 @@
                 <!-- ========================================================================= -->
                 <!-- STEP 4: REVIEW & KIRIM (FINAL DOCUMENT CARD) -->
                 <!-- ========================================================================= -->
-                <div x-show="step === 4" x-cloak x-transition:enter="transition ease-out duration-300 transform opacity-0 translate-x-4" class="space-y-6 text-slate-100">
+                <div x-show="step === 4" x-cloak x-transition:enter="transition ease-out duration-300 transform opacity-0 translate-x-4" class="space-y-5 text-slate-100">
 
                     <!-- Step Header -->
-                    <div class="space-y-1">
-                        <h2 class="font-display font-bold text-xl text-white">Review &amp; Kirim Permintaan Quotation</h2>
+                    <div class="space-y-0.5">
+                        <h2 class="font-display font-bold text-base sm:text-lg text-white">Review &amp; Kirim Permintaan Quotation</h2>
                         <p class="text-xs text-slate-400">Periksa kembali rincian perjalanan Anda sebelum mengirim permintaan kepada AW TOUR.</p>
                     </div>
 
@@ -1486,16 +1486,16 @@
                     <!-- ACTION BUTTONS BAR -->
                     <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 no-print">
                         <button type="button" @click="step = 3"
-                                class="w-full sm:w-auto bg-white/10 hover:bg-white/15 text-slate-200 border border-white/15 font-semibold px-5 py-3 rounded-xl text-sm transition-all">
+                                class="w-full sm:w-auto bg-white/10 hover:bg-white/15 text-slate-200 border border-white/15 font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all">
                             &larr; Kembali
                         </button>
 
-                        <div class="flex flex-wrap items-center justify-end gap-3 w-full sm:w-auto">
+                        <div class="flex flex-wrap items-center justify-end gap-2.5 w-full sm:w-auto">
                             <button type="button"
                                     @click="window.print()"
                                     title="Cetak Rincian"
-                                    class="w-11 h-11 rounded-xl border border-white/15 text-slate-300 hover:bg-white/10 transition-all flex items-center justify-center">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                                    class="w-10 h-10 rounded-xl border border-white/15 text-slate-300 hover:bg-white/10 transition-all flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                             </button>
 
                             <button type="button"
@@ -1514,14 +1514,14 @@
                                         }
                                     "
                                     title="Simpan / Download"
-                                    class="w-11 h-11 rounded-xl border border-white/15 text-slate-300 hover:bg-white/10 transition-all flex items-center justify-center">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                    class="w-10 h-10 rounded-xl border border-white/15 text-slate-300 hover:bg-white/10 transition-all flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                             </button>
 
                             {{-- Button 3: Submit --}}
                             <button type="submit"
-                                    class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-7 py-3.5 rounded-2xl text-sm shadow-xl shadow-emerald-950/40 hover:scale-105 transition-all flex items-center justify-center gap-2">
-                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                    class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-xl shadow-emerald-950/40 hover:scale-105 transition-all flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                                     <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-1.157 4.228 4.223-1.111z"/>
                                 </svg>
                                 <span>Kirim via WhatsApp</span>

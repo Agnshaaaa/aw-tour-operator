@@ -6,16 +6,16 @@
 @section('content')
 
 {{-- GREETING & QUICK ACTIONS --}}
-<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#121218] border border-white/10 rounded-2xl p-5 sm:p-6 shadow-xl">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#121218] border border-white/10 rounded-2xl p-4 sm:p-5 shadow-xl">
     <div>
-        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-[11px] font-semibold mb-2">
+        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-[10px] font-semibold mb-1.5">
             <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
             <span>Ringkasan Operasional AW Tour</span>
         </div>
-        <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+        <h1 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">
             Halo, {{ Auth::user()->name ? explode(' ', Auth::user()->name)[0] : 'Admin' }}!
         </h1>
-        <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+        <p class="text-xs text-zinc-400 mt-0.5">
             Pantau permintaan quotation, jadwal terpesan, dan katalog website dari satu panel.
         </p>
     </div>
@@ -42,79 +42,79 @@
 </div>
 
 {{-- 4 STATS CARDS ROW --}}
-<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
 
     {{-- Card 1: Total Permintaan Quotation --}}
-    <div class="bg-[#121218] border border-white/10 hover:border-blue-500/40 rounded-2xl p-5 shadow-xl transition-all flex flex-col justify-between">
-        <div class="flex items-start justify-between gap-4">
+    <div class="bg-[#121218] border border-white/10 hover:border-blue-500/40 rounded-2xl p-4 shadow-xl transition-all flex flex-col justify-between">
+        <div class="flex items-start justify-between gap-3">
             <div class="min-w-0">
                 <span class="text-xs text-zinc-400 font-medium block">Total Permintaan</span>
-                <span class="text-3xl font-extrabold text-white mt-1.5 block tabular-nums tracking-tight">{{ $stats['total_requests'] }}</span>
+                <span class="text-2xl font-extrabold text-white mt-1 block tabular-nums tracking-tight">{{ $stats['total_requests'] }}</span>
             </div>
-            <div class="w-11 h-11 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
+            <div class="w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                 </svg>
             </div>
         </div>
-        <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+        <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-xs">
             <span class="text-zinc-400">Semua quotation masuk</span>
             <a href="{{ route('admin.requests.index') }}" class="text-blue-400 hover:text-blue-300 font-semibold">Lihat →</a>
         </div>
     </div>
 
     {{-- Card 2: Menunggu Review --}}
-    <div class="bg-[#121218] border border-white/10 hover:border-amber-500/40 rounded-2xl p-5 shadow-xl transition-all flex flex-col justify-between">
-        <div class="flex items-start justify-between gap-4">
+    <div class="bg-[#121218] border border-white/10 hover:border-amber-500/40 rounded-2xl p-4 shadow-xl transition-all flex flex-col justify-between">
+        <div class="flex items-start justify-between gap-3">
             <div class="min-w-0">
                 <span class="text-xs text-zinc-400 font-medium block">Menunggu Review</span>
-                <span class="text-3xl font-extrabold text-white mt-1.5 block tabular-nums tracking-tight">{{ $stats['pending_requests'] }}</span>
+                <span class="text-2xl font-extrabold text-white mt-1 block tabular-nums tracking-tight">{{ $stats['pending_requests'] }}</span>
             </div>
-            <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
             </div>
         </div>
-        <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+        <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-xs">
             <span class="text-zinc-400">Perlu tindak lanjut</span>
             <a href="{{ route('admin.requests.index', ['status' => 'pending']) }}" class="text-amber-400 hover:text-amber-300 font-semibold">Tinjau →</a>
         </div>
     </div>
 
     {{-- Card 3: Dikonfirmasi --}}
-    <div class="bg-[#121218] border border-white/10 hover:border-emerald-500/40 rounded-2xl p-5 shadow-xl transition-all flex flex-col justify-between">
-        <div class="flex items-start justify-between gap-4">
+    <div class="bg-[#121218] border border-white/10 hover:border-emerald-500/40 rounded-2xl p-4 shadow-xl transition-all flex flex-col justify-between">
+        <div class="flex items-start justify-between gap-3">
             <div class="min-w-0">
                 <span class="text-xs text-zinc-400 font-medium block">Quotation Dikonfirmasi</span>
-                <span class="text-3xl font-extrabold text-white mt-1.5 block tabular-nums tracking-tight">{{ $stats['confirmed_requests'] }}</span>
+                <span class="text-2xl font-extrabold text-white mt-1 block tabular-nums tracking-tight">{{ $stats['confirmed_requests'] }}</span>
             </div>
-            <div class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
             </div>
         </div>
-        <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+        <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-xs">
             <span class="text-zinc-400">Sudah konfirmasi / DP</span>
             <a href="{{ route('admin.requests.index', ['status' => 'confirmed']) }}" class="text-emerald-400 hover:text-emerald-300 font-semibold">Detail →</a>
         </div>
     </div>
 
     {{-- Card 4: Katalog Destinasi & Armada --}}
-    <div class="bg-[#121218] border border-white/10 hover:border-violet-500/40 rounded-2xl p-5 shadow-xl transition-all flex flex-col justify-between">
-        <div class="flex items-start justify-between gap-4">
+    <div class="bg-[#121218] border border-white/10 hover:border-violet-500/40 rounded-2xl p-4 shadow-xl transition-all flex flex-col justify-between">
+        <div class="flex items-start justify-between gap-3">
             <div class="min-w-0">
                 <span class="text-xs text-zinc-400 font-medium block">Katalog Destinasi &amp; Armada</span>
-                <span class="text-3xl font-extrabold text-white mt-1.5 block tabular-nums tracking-tight">{{ $stats['total_destinations'] + $stats['total_transport'] }}</span>
+                <span class="text-2xl font-extrabold text-white mt-1 block tabular-nums tracking-tight">{{ $stats['total_destinations'] + $stats['total_transport'] }}</span>
             </div>
-            <div class="w-11 h-11 rounded-xl bg-violet-500/20 border border-violet-500/30 flex items-center justify-center text-violet-300 shrink-0">
+            <div class="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-500/30 flex items-center justify-center text-violet-300 shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
                 </svg>
             </div>
         </div>
-        <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+        <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-xs">
             <span class="text-zinc-300 font-medium">{{ $stats['total_destinations'] }} Destinasi · {{ $stats['total_transport'] }} Armada</span>
             <a href="{{ route('admin.destinations.index') }}" class="text-violet-300 hover:text-violet-200 font-semibold">Kelola →</a>
         </div>

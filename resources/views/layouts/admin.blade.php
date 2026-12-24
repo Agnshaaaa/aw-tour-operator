@@ -95,23 +95,23 @@
          class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 md:hidden"></div>
 
     {{-- SIDEBAR --}}
-    <aside class="fixed inset-y-0 left-0 z-50 w-72 md:w-64 lg:w-72 bg-[#0A0A0E] border-r border-white/10 flex flex-col justify-between transition-transform duration-300 ease-in-out md:translate-x-0 md:static md:min-h-screen shrink-0"
+    <aside class="fixed inset-y-0 left-0 z-50 w-64 bg-[#0A0A0E] border-r border-white/10 flex flex-col justify-between transition-transform duration-300 ease-in-out md:translate-x-0 md:static md:min-h-screen shrink-0"
            :class="mobileNav ? 'translate-x-0' : '-translate-x-full md:translate-x-0'">
 
-        <div class="flex-1 overflow-y-auto py-5 px-4 space-y-6">
+        <div class="flex-1 overflow-y-auto py-4 px-3.5 space-y-5">
             {{-- BRAND HEADER --}}
-            <div class="flex items-center justify-between px-2 pb-4 border-b border-white/10">
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 group">
+            <div class="flex items-center justify-between px-2 pb-3 border-b border-white/10">
+                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 group">
                     <img src="{{ asset('images/logo.png') }}"
                          alt="AW Tour"
-                         class="h-9 w-auto object-contain transition-transform group-hover:scale-105"
+                         class="h-7 w-auto object-contain transition-transform group-hover:scale-105"
                          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-                    <div class="hidden w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-extrabold text-sm">
+                    <div class="hidden w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-extrabold text-xs">
                         AW
                     </div>
                     <div class="flex flex-col">
-                        <span class="font-extrabold text-base text-white tracking-wider leading-none">AW TOUR</span>
-                        <span class="text-[10px] text-amber-400 font-semibold tracking-wider uppercase leading-none mt-1">Admin Control</span>
+                        <span class="font-extrabold text-sm text-white tracking-wider leading-none">AW TOUR</span>
+                        <span class="text-[9px] text-amber-400 font-semibold tracking-wider uppercase leading-none mt-1">Admin Control</span>
                     </div>
                 </a>
 
@@ -266,13 +266,13 @@
 
         <div>
             {{-- TOP APPBAR HEADER --}}
-            <header class="bg-[#0A0A0E]/90 backdrop-blur-xl border-b border-white/10 px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sticky top-0 z-30">
-                <div class="flex items-center gap-2.5 min-w-0">
+            <header class="bg-[#0A0A0E]/90 backdrop-blur-xl border-b border-white/10 px-4 sm:px-6 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sticky top-0 z-30">
+                <div class="flex items-center gap-2 min-w-0">
                     <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/10 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
                         Admin
                     </span>
                     <span class="hidden sm:inline text-zinc-600">/</span>
-                    <h2 class="text-sm sm:text-base font-bold text-white truncate">
+                    <h2 class="text-sm font-bold text-white truncate">
                         @yield('page_title', 'Dashboard')
                     </h2>
                 </div>
@@ -359,7 +359,7 @@
             </div>
 
             {{-- PAGE CONTENT --}}
-            <div class="px-4 sm:px-6 lg:px-8 py-5 max-w-7xl mx-auto space-y-6">
+            <div class="px-4 sm:px-6 py-4 max-w-7xl mx-auto space-y-5">
                 @yield('content')
             </div>
         </div>
